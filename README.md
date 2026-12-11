@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./header.svg" width="100%" alt="Octavio Palacios Header" />
+<img src="./header.svg" width="100%" alt="Octavio Palacios Header" /> 
 
 <br />
 
