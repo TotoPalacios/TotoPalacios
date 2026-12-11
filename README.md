@@ -76,5 +76,6 @@ Quantitative fair-play analysis pipeline evaluating player performance using Sto
 <div align="center">
 
 [![GitHub](https://img.shields.io/badge/GitHub-TotoPalacios-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](https://github.com/TotoPalacios)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Octavio%20Palacios-0F172A?style=flat-square&logo=linkedin&logoColor=2DD4BF)](https://www.linkedin.com/in/palaciosoctavio/)
 
 </div>
