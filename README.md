@@ -1,10 +1,18 @@
 <div align="center">
 
-<img src="./header.svg" width="100%" alt="Octavio Palacios Header" /> 
+<img src="./header.svg" width="100%" alt="Octavio Palacios Header" />
 
 <br />
 
-**Business Administration @ UBA** · **Former PwC Tax Analyst** · **Buenos Aires, Argentina**
+**Quantitative Risk & Credit Modeling | FP&A & Corporate Finance | Former PwC Tax Analyst**
+<br />
+*Business Administration @ UBA | Buenos Aires, Argentina*
+
+<br />
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Octavio%20Palacios-111111?style=flat-square&logo=linkedin&logoColor=E2211C)](https://www.linkedin.com/in/palaciosoctavio/)
+[![GitHub](https://img.shields.io/badge/GitHub-TotoPalacios-111111?style=flat-square&logo=github&logoColor=FFFFFF)](https://github.com/TotoPalacios)
+[![Flagship](https://img.shields.io/badge/Flagship-CECL%20%26%20IFRS%209%20Stress%20Engine-E2211C?style=flat-square&logo=python&logoColor=FFFFFF)](https://github.com/TotoPalacios/cecl-macro-stress-engine)
 
 </div>
 
@@ -12,70 +20,99 @@
 
 ### About Me
 
-I am a Business Administration student at the Universidad de Buenos Aires (UBA) with experience in US Asset & Wealth Management Tax at PwC. My work focuses on the intersection of corporate finance, risk assessment, and data analytics. I build practical analytical projects to turn raw financial and behavioral datasets into structured decisions. Outside of finance and data, I am an active chess player.
+Quantitative finance and analytics practitioner pursuing a **Licenciatura en Administración** at the **Universidad de Buenos Aires (UBA)**, with prior experience at **PwC Argentina** in US Asset & Wealth Management Tax (US GAAP trial balance reconciliations, federal/state filings, and Alteryx/Excel workflow automation).
+
+I build reproducible, production-structured financial modeling engines in **Python** and **SQL / DuckDB** - connecting granular loan-level and transactional data to macroeconomic stress testing, regulatory loss provisioning (US GAAP CECL & IFRS 9), credit underwriting economics, and executive CFO / Risk decision simulators. Outside of finance and quantitative modeling, I am an active chess player.
 
 ---
 
-### Areas of Interest
+### Core Focus
 
-* **Credit Risk & Portfolio Analytics:** Vintage curves, roll-rate matrices, scorecard calibration, and unit economics modeling.
-* **Fintech & Working Capital:** Merchant performance analysis, GMV concentration, and receivables financing opportunities.
-* **Business Intelligence & Reporting:** Automating financial workflows, reconciling complex datasets, and designing clear dashboards.
-* **Statistical Anomaly Detection:** Behavioral modeling and quantitative scoring applied to chess fair-play analysis.
-
----
-
-### Tech Stack
-
-| Category | Tools & Technologies |
-| :--- | :--- |
-| **Programming & Querying** | Python (Pandas, NumPy), SQL, DuckDB, R (Basic) |
-| **BI & Data Visualization** | Power BI, Tableau Public |
-| **Financial & ETL Tools** | Microsoft Excel, Alteryx Designer |
-| **Workflow & Documentation** | Git, GitHub, Jupyter Notebooks, LaTeX |
+- **Credit Risk & Provisioning:** US GAAP CECL (ASC 326), IFRS 9 staging & SICR Markov transitions, PIT PD / downturn LGD / EAD term structures, monotonic WoE scorecards, and vintage roll-rate analytics.
+- **Macro Stress Testing & Bank FP&A:** Quarterly ACL roll-forwards, NII / NIM repricing, PPNR and Basel III CET1 capital sensitivity, breakeven APR pricing, and portfolio unit economics.
+- **Model Risk Management (MRM) & Validation:** SR 26-2-inspired out-of-time (OOT) holdout backtesting, econometric residual & collinearity diagnostics, Tornado sensitivity analysis, and statistical anomaly detection.
+- **Corporate Finance & BI Automation:** DuckDB/Parquet analytical pipelines, US GAAP reconciliations, Power BI and Streamlit executive dashboards, and Alteryx/Excel ETL automation.
 
 ---
 
 ### Featured Projects
 
-#### 1. [Credit Vintage Risk Engine](https://github.com/TotoPalacios/credit-vintage-risk-engine)
-End-to-end credit portfolio risk framework evaluating loan cohort behavior and underwriting profitability.
-* **Vintage & Roll-Rate Dynamics:** Tracks delinquency progression and cumulative loss curves across origination cohorts.
-* **Scorecard & Calibration:** Evaluates risk-ranking power and probability of default calibration across credit tiers.
-* **Unit Economics & Cutoff Simulator:** Models expected contribution margin and simulates approval cutoff strategies under varying risk appetites.
+#### 1. [CECL & IFRS 9 Macroeconomic Stress Testing Engine](https://github.com/TotoPalacios/cecl-macro-stress-engine) - *Flagship*
 
-#### 2. [Seller Financial Insights](https://github.com/TotoPalacios/seller-financial-insights)
-Commercial and financial analysis of the Brazilian E-Commerce Public Dataset by Olist using Python, DuckDB, and Power BI.
-* **Seller Performance & GMV:** Analyzes revenue concentration, order volume trends, and seller retention across categories.
-* **Working Capital & Receivables:** Evaluates payment behavior and settlement cycles to identify opportunities for working capital financing and receivables anticipation.
+`Python 3.13` `DuckDB` `PyArrow` `statsmodels` `SciPy` `scikit-learn` `Streamlit` `Plotly` `pytest (28 tests)`
 
-#### 3. [Chess Fraud Detection](https://github.com/TotoPalacios/chess-fraud-detection)
-Quantitative fair-play analysis pipeline evaluating player performance using Stockfish engine evaluations and game telemetry.
-* **Move & Behavioral Metrics:** Measures move accuracy, engine correlation, and decision-time consistency across game phases.
-* **Statistical Risk Scoring:** Combines cross-sectional baselines with individual player historical distributions to identify statistical anomalies.
+End-to-end **US GAAP CECL (ASC 326)** and **IFRS 9** macroeconomic stress testing, provisioning, P&L / capital impact, and MRM validation engine calibrated on a 5,000-loan (`$255.02M` drawn balance) multi-segment synthetic portfolio (`Consumer Unsecured`, `Auto`, `SME Commercial`).
+
+- **Multi-Segment Loan Tape & Econometric Satellites:** DuckDB/Parquet portfolio store paired with 9 segment-by-target logit-OLS macro satellite models (`statsmodels`) linking unemployment, unemployment YoY velocity, Fed Funds policy rate, and CPI inflation to PIT PD, downturn LGD, and cure rates.
+- **Credit Term Structures & IFRS 9 Markov Transitions:** Vectorized PIT PD curves (vintage seasoning, rating cyclical betas, ASC 326 straight-line R&S reversion), downturn collateral LGD haircuts, EAD schedules (level-payment amortization, rate-sensitive CPR prepayments, macro/stage-sensitive revolving CCFs), and 3x3 stochastic IFRS 9 Stage 1/2/3 migration quantifying the SICR cliff effect vs. Day-1 CECL lifetime reserves.
+- **ACL Roll-Forward, P&L & Basel III CET1 Sensitivity:** Projects reconciled quarterly ACL roll-forwards (`Beginning ACL + Provision - Gross Charge-Offs + Recoveries = Ending ACL`), floating/fixed asset repricing, deposit-beta funding costs, Stage 3 non-accrual drag, NIM, PPNR, ROA, and CET1 capital trajectories against the 7.0% Basel III minimum + CCB benchmark (12Q probability-weighted CECL ECL of `$13.75M` / 5.39% coverage vs. IFRS 9 `$12.54M` / 4.92%).
+- **SR 26-2 MRM Validation & Tornado Sensitivity:** Chronological 44Q train / 16Q OOT holdout backtesting, deployed OLS diagnostics (Durbin-Watson, VIF, Jarque-Bera, Breusch-Pagan) with automated RAG gates (**9/9 PASS**), and One-at-a-Time (OAT) Tornado sensitivity across 6 macro, credit, behavioral, and funding shocks.
+- **CARP Dark-Mode CFO / Risk Simulator:** Cached 4-tab Streamlit + Plotly application with interactive macro shock overlays, segment attribution waterfalls, validation scorecards, and one-click CSV/Parquet report exports.
 
 ---
 
-### Background & Education
+#### 2. [Credit Vintage Risk & Unit Economics Engine](https://github.com/TotoPalacios/credit-vintage-risk-engine)
 
-* **Universidad de Buenos Aires (UBA):** Licenciatura en Administración (In Progress)
-* **PwC Argentina:** Tax Analyst / Acting Senior, US Asset & Wealth Management Tax (Jan 2023 to Oct 2024)
-  * Prepared and reviewed US federal and state tax filings, reconciled trial balances under US GAAP, and automated recurring workflows using Alteryx and Excel.
-* **Certifications:** Alteryx Designer Core Certified · SQL for Data Science (Coursera)
+`Python` `DuckDB` `SQL` `scikit-learn` `Streamlit` `Plotly` `pytest`
+
+End-to-end consumer credit risk warehouse, monotonic WoE logistic scorecard, and risk-based pricing simulator built on the Home Credit dataset.
+
+- **Loan Tape & Vintage Marts:** SQL/DuckDB warehouse reconstructing **9.59M monthly snapshots** across **896,019 closed-end loans** (up to MOB 36) with right-censored vintage default/loss curves and attrition-aware Markov delinquency transition matrices.
+- **Monotonic WoE Scorecard & Calibration:** Explainable logistic scorecard trained on **278,220 applications** using monotonic WoE/IV filtering (`IV >= 0.02`) and multicollinearity pruning (`VIF <= 5.0`), achieving strong holdout calibration (**Brier: 0.0707**, **slope: 1.0314**, realized default scaling monotonically from **1.64%** in D1 to **26.16%** in D10).
+- **Unit Economics & Policy Simulator:** Empirical EAD/LGD estimation, survival-adjusted interest income, exact breakeven APR (**11.7%** in D1 to **25.7%** in D10), and an interactive dark-mode Streamlit simulator modeling approval cutoffs, flat vs. risk-based pricing, take-up elasticity, and adverse selection.
 
 ---
 
-### Currently Working On
+#### 3. [Seller Financial Insights (Olist E-Commerce)](https://github.com/TotoPalacios/seller-financial-insights)
 
-* Expanding credit risk modeling methods, including scorecard binning, probability of default calibration, and stress-testing scenarios.
-* Exploring fintech product metrics, payment ecosystem unit economics, and clean SQL/Python analytical pipelines.
-* Looking for opportunities in **Financial Analytics, Credit Risk, Business Intelligence, and Product Analytics**.
+`Python` `DuckDB` `SQL` `Power BI`
+
+Commercial and financial analytics pipeline on the Brazilian E-Commerce Public Dataset (Olist), evaluating merchant concentration, cash-conversion dynamics, and fintech lending opportunities.
+
+- **GMV Concentration & Seller Cohort Analysis:** DuckDB SQL pipeline producing 6 analytical marts (Pareto, recurrence, segmentation, monthly trends), showing **82.29% of GMV** concentrated in the top 20% of sellers (533 sellers generating 80% of volume; median GMV `R$846` vs. mean `R$4,451`; 5.41 avg. active months).
+- **Payments & Working Capital Diagnostics:** Quantifies payment-mix dominance (**78.46% credit card**, **17.96% boleto**) inside a 3-page Power BI executive dashboard to frame receivables anticipation and merchant working-capital financing segments.
+
+---
+
+#### 4. [Chess Fair-Play Anomaly Detection](https://github.com/TotoPalacios/chess-fraud-detection)
+
+`Python` `DuckDB` `PyArrow` `Stockfish` `Plotly` `Tkinter`
+
+Quantitative behavioral anomaly detection pipeline evaluating Lichess Blitz and Rapid games via Stockfish engine evaluations and move-clock telemetry.
+
+- **Out-of-Sample Statistical Baselines:** Evaluates a **10,000-game** Stockfish (12k-node) reference dataset segmented by time control and Elo bracket to benchmark capped centipawn loss, Top-1 engine agreement, and move-time coefficient of variation (`time_cv`).
+- **Cross-Sectional & Temporal Risk Scoring:** Combines order-statistic-adjusted best-3 game Z-scores with personal historical Median Absolute Deviation (MAD) self-baselines in DuckDB/Parquet, delivered via a standalone offline Plotly HTML dashboard and cross-platform Tkinter investigation tool.
+
+---
+
+### Tech Stack
+
+| Domain | Tools & Technologies |
+| :--- | :--- |
+| **Core Quant & Programming** | Python 3.13 (`NumPy`, `Pandas`, `SciPy`), SQL, R (Basic) |
+| **Econometrics & Risk Modeling** | `statsmodels`, `scikit-learn` (WoE/IV scorecards, logit-OLS, Markov chains, OOT backtesting) |
+| **Data & Analytical Warehousing** | DuckDB, PyArrow / Parquet, SQL window & cohort modeling |
+| **BI & Executive Simulators** | Streamlit, Plotly, Power BI, Tableau Public |
+| **Finance, ETL & Engineering** | Microsoft Excel, Alteryx Designer, Git / GitHub, `pytest`, `Ruff`, Jupyter, LaTeX |
+
+---
+
+### Experience & Education
+
+- **PwC Argentina** - *Tax Analyst / Acting Senior, US Asset & Wealth Management Tax* (`Jan 2023 - Oct 2024`)
+  - Prepared and reviewed US federal and state tax filings for Asset & Wealth Management funds, reconciled trial balances under US GAAP, and automated recurring reporting and ETL workflows using Alteryx and Excel.
+- **Universidad de Buenos Aires (UBA)** - *Licenciatura en Administración* (In Progress)
+- **Certifications:** Alteryx Designer Core Certified | SQL for Data Science (Coursera)
 
 ---
 
 <div align="center">
 
-[![GitHub](https://img.shields.io/badge/GitHub-TotoPalacios-0F172A?style=flat-square&logo=github&logoColor=38BDF8)](https://github.com/TotoPalacios)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Octavio%20Palacios-0F172A?style=flat-square&logo=linkedin&logoColor=2DD4BF)](https://www.linkedin.com/in/palaciosoctavio/)
+Open to opportunities in **Quantitative Risk**, **Credit Modeling**, **FP&A**, and **Corporate Finance**.
+
+<br />
+
+[![LinkedIn](https://img.shields.io/badge/Connect%20on%20LinkedIn-Octavio%20Palacios-111111?style=flat-square&logo=linkedin&logoColor=E2211C)](https://www.linkedin.com/in/palaciosoctavio/)
+[![GitHub](https://img.shields.io/badge/Explore%20Repositories-TotoPalacios-111111?style=flat-square&logo=github&logoColor=FFFFFF)](https://github.com/TotoPalacios?tab=repositories)
 
 </div>
