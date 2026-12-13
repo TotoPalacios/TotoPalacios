@@ -20,7 +20,7 @@
 
 ### About Me
 
-Quantitative finance and analytics practitioner pursuing a **Licenciatura en Administración** at the **Universidad de Buenos Aires (UBA)**, with prior experience at **PwC Argentina** in US Asset & Wealth Management Tax (US GAAP trial balance reconciliations, federal/state filings, and Alteryx/Excel workflow automation).
+Quantitative finance and analytics practitioner pursuing a **Bachelor's in Business Administration** at the **University of Buenos Aires (UBA)**, with prior experience at **PwC Argentina** in US Asset & Wealth Management Tax (US GAAP trial balance reconciliations, federal/state filings, and Alteryx/Excel workflow automation).
 
 I build reproducible, production-structured financial modeling engines in **Python** and **SQL / DuckDB** - connecting granular loan-level and transactional data to macroeconomic stress testing, regulatory loss provisioning (US GAAP CECL & IFRS 9), credit underwriting economics, and executive CFO / Risk decision simulators. Outside of finance and quantitative modeling, I am an active chess player.
 
@@ -69,8 +69,8 @@ End-to-end consumer credit risk warehouse, monotonic WoE logistic scorecard, and
 
 Commercial and financial analytics pipeline on the Brazilian E-Commerce Public Dataset (Olist), evaluating merchant concentration, cash-conversion dynamics, and fintech lending opportunities.
 
-- **GMV Concentration & Seller Cohort Analysis:** DuckDB SQL pipeline producing 6 analytical marts (Pareto, recurrence, segmentation, monthly trends), showing **82.29% of GMV** concentrated in the top 20% of sellers (533 sellers generating 80% of volume; median GMV `R$846` vs. mean `R$4,451`; 5.41 avg. active months).
-- **Payments & Working Capital Diagnostics:** Quantifies payment-mix dominance (**78.46% credit card**, **17.96% boleto**) inside a 3-page Power BI executive dashboard to frame receivables anticipation and merchant working-capital financing segments.
+- **GMV Concentration & Seller Cohort Analysis:** DuckDB SQL pipeline producing 6 analytical marts (Pareto, recurrence, segmentation, monthly trends), showing **82.29% of GMV** concentrated in the top 20% of sellers (533 sellers generating 80% of volume; median GMV `BRL 846` vs. mean `BRL 4,451`; 5.41 avg. active months).
+- **Payments & Working Capital Diagnostics:** Quantifies payment-mix dominance (**78.46% credit card**, **17.96% bank slip**) inside a 3-page Power BI executive dashboard to frame receivables anticipation and merchant working-capital financing segments.
 
 ---
 
@@ -101,7 +101,7 @@ Quantitative behavioral anomaly detection pipeline evaluating Lichess Blitz and 
 
 - **PwC Argentina** - *Tax Analyst / Acting Senior, US Asset & Wealth Management Tax* (`Jan 2023 - Oct 2024`)
   - Prepared and reviewed US federal and state tax filings for Asset & Wealth Management funds, reconciled trial balances under US GAAP, and automated recurring reporting and ETL workflows using Alteryx and Excel.
-- **Universidad de Buenos Aires (UBA)** - *Licenciatura en Administración* (In Progress)
+- **University of Buenos Aires (UBA)** - *Bachelor's in Business Administration* (In Progress)
 - **Certifications:** Alteryx Designer Core Certified | SQL for Data Science (Coursera)
 
 ---
