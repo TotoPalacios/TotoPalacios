@@ -63,7 +63,20 @@ End-to-end consumer credit risk warehouse, monotonic WoE logistic scorecard, and
 
 ---
 
-#### 3. [Seller Financial Insights (Olist E-Commerce)](https://github.com/TotoPalacios/seller-financial-insights)
+#### 3. [Chess Fair-Play Anomaly Detection](https://github.com/TotoPalacios/chess-fraud-detection)
+
+`Python 3.13` `DuckDB` `PyArrow` `scikit-learn` `Stockfish` `Plotly` `Tkinter` `pytest (42 tests)`
+
+End-to-end quantitative fair-play analytics and anomaly detection engine evaluating Lichess Blitz and Rapid games through parallel multi-core Stockfish evaluations, Win Probability Loss modeling, robust move-clock telemetry, and player-grouped calibrated ML classification.
+
+- **Parallel Stockfish MultiPV=2 & Win Probability Modeling:** Modular `chess_fairplay` core package running deterministic multi-core `ProcessPoolExecutor` Stockfish workers (`40,000` nodes, `MultiPV=2`, incremental PGN caching) to extract Lichess logistic Win Probability Loss, filtering out opening theory (`ply <= 16`), decided positions (`|best_cp| > 350`), and forced moves (`MultiPV` gap > 200 CP or single legal move).
+- **6-Bracket Out-of-Sample Baselines & Robust Pacing:** Calibrated across 6 expanded Elo brackets (`<1200` to `2400+`) on out-of-sample Lichess games with dedicated critical-position benchmarks and scramble-excluded (`clock >= 30s`) pacing features: discrete-endpoint winsorized CV, IQR dispersion, fast-recapture rate, and Spearman position-complexity vs. move-time correlation.
+- **Player-Grouped Calibrated ML Classification & Temporal Self-Baselines:** Pairs order-statistic-adjusted cross-sectional Z-scores and Median/MAD personal historical self-baselines with `StratifiedGroupKFold` Platt-calibrated `HistGradientBoosting` and `LogisticRegression` models in DuckDB/`scikit-learn`, improving out-of-fold discrimination from **0.6436** heuristic ROC-AUC to **0.8827 OOF ROC-AUC** (**0.7957 OOF PR-AUC**, **0.1363 Brier**, **0.0%** `HIGH_RISK` control FPR).
+- **Interactive Analytics & Desktop Inspector:** Delivered via a standalone offline Plotly HTML dashboard (synchronized cross-chart filtering, cohort diagnostics, SHA-256 PII masking) and a cross-platform Tkinter desktop lookup tool backed by a **42-test `pytest` suite**.
+
+---
+
+#### 4. [Seller Financial Insights (Olist E-Commerce)](https://github.com/TotoPalacios/seller-financial-insights)
 
 `Python` `DuckDB` `SQL` `Power BI`
 
@@ -71,17 +84,6 @@ Commercial and financial analytics pipeline on the Brazilian E-Commerce Public D
 
 - **GMV Concentration & Seller Cohort Analysis:** DuckDB SQL pipeline producing 6 analytical marts (Pareto, recurrence, segmentation, monthly trends), showing **82.29% of GMV** concentrated in the top 20% of sellers (533 sellers generating 80% of volume; median GMV `BRL 846` vs. mean `BRL 4,451`; 5.41 avg. active months).
 - **Payments & Working Capital Diagnostics:** Quantifies payment-mix dominance (**78.46% credit card**, **17.96% bank slip**) inside a 3-page Power BI executive dashboard to frame receivables anticipation and merchant working-capital financing segments.
-
----
-
-#### 4. [Chess Fair-Play Anomaly Detection](https://github.com/TotoPalacios/chess-fraud-detection)
-
-`Python` `DuckDB` `PyArrow` `Stockfish` `Plotly` `Tkinter`
-
-Quantitative behavioral anomaly detection pipeline evaluating Lichess Blitz and Rapid games via Stockfish engine evaluations and move-clock telemetry.
-
-- **Out-of-Sample Statistical Baselines:** Evaluates a **10,000-game** Stockfish (12k-node) reference dataset segmented by time control and Elo bracket to benchmark capped centipawn loss, Top-1 engine agreement, and move-time coefficient of variation (`time_cv`).
-- **Cross-Sectional & Temporal Risk Scoring:** Combines order-statistic-adjusted best-3 game Z-scores with personal historical Median Absolute Deviation (MAD) self-baselines in DuckDB/Parquet, delivered via a standalone offline Plotly HTML dashboard and cross-platform Tkinter investigation tool.
 
 ---
 
