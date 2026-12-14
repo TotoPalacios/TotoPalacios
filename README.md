@@ -1,12 +1,12 @@
+<img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - CARP Visual Banner" />
+
 <div align="center">
 
-<img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios — Data Analytics, Business Intelligence, Credit Risk & Commercial Finance" />
+# Octavio Palacios
 
-<br />
+**Data Analytics · Business Intelligence · Credit Risk · Commercial Finance**
 
-### Octavio Palacios — Data Analytics, Business Intelligence, Credit Risk & Commercial Finance
-
-Former **PwC US Asset & Wealth Management Tax (Acting Senior)** combining US GAAP reconciliation rigor with production **Python**, **DuckDB/SQL**, and **BI** engineering.<br />
+Former **PwC US Asset & Wealth Management Tax (Acting Senior)** bridging US GAAP reconciliation discipline with production **Python**, **DuckDB/SQL**, and **BI** engineering.<br />
 I build auditable credit risk engines, multi-currency FP&A variance & liquidity models, and executive decision simulators from raw transactional data to board-ready outputs.
 
 <br />
@@ -26,11 +26,11 @@ I build auditable credit risk engines, multi-currency FP&A variance & liquidity 
 
 <div align="center">
 
-<img src="./assets/project-map.svg" width="100%" alt="Octavio Palacios Analytical Ecosystem Project Map — 3 Technical Hubs connected to 5 Production Repositories" />
+<img src="./assets/map-carp.svg" width="960" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
 
 </div>
 
-> **How the ecosystem connects:** Every repository follows one repeatable analytical architecture — **DuckDB/Parquet SQL warehousing** feeding **quantitative risk, econometric, or ML engines**, delivered through **executive BI dashboards and interactive simulators**. Credit provisioning (`cecl-macro-stress-engine`) shares PD/LGD/Markov foundations with consumer underwriting (`credit-vintage-risk-engine`) and US GAAP reconciliation/Tornado sensitivity patterns with corporate FP&A (`fpa-variance-cashflow-engine`), while commercial GMV & working-capital unit economics link FP&A directly to embedded fintech analytics (`seller-financial-insights`).
+> **Reading the map:** Closer nodes share tighter financial and data workflows across a unified **DuckDB / Parquet -> Python Econometrics & ML -> Executive BI** architecture. **CARP Red (`#E2211C`)** marks core Credit Risk & Corporate FP&A quantitative engines (`cecl-macro-stress-engine`, `credit-vintage-risk-engine`, `fpa-variance-cashflow-engine`), **White (`#FFFFFF`)** connects commercial & embedded fintech BI (`seller-financial-insights`), and **Silver (`#8B949E`)** marks statistical anomaly detection & calibrated ML (`chess-fraud-detection`).
 
 <br />
 
@@ -57,7 +57,7 @@ I build auditable credit risk engines, multi-currency FP&A variance & liquidity 
     <tr>
       <td>
         <strong>Business Problem:</strong> Quantify dual-standard loan loss reserves (US GAAP CECL ASC 326 vs. IFRS 9 SICR cliff effect), reconcile quarterly Allowance for Credit Losses (ACL) roll-forwards, and stress-test bank P&amp;L and Basel III CET1 capital ratios under adverse macroeconomic paths.<br /><br />
-        <strong>Architecture &amp; Stack:</strong> <code>Python 3.12+</code> · <code>DuckDB</code> · <code>PyArrow/Parquet</code> · <code>statsmodels</code> (9 segment-by-target logit-OLS macro satellites) · <code>SciPy</code> · <code>scikit-learn</code> · 3×3 stochastic IFRS 9 Markov stage transitions · SR 26-2-inspired OOT validation &amp; OAT Tornado suite · 4-tab <code>Streamlit</code> + <code>Plotly</code> CFO/Risk simulator · <code>ruff</code>.<br /><br />
+        <strong>Architecture &amp; Stack:</strong> <code>Python 3.12+</code> · <code>DuckDB</code> · <code>PyArrow/Parquet</code> · <code>statsmodels</code> (9 segment-by-target logit-OLS macro satellites) · <code>SciPy</code> · <code>scikit-learn</code> · 3x3 stochastic IFRS 9 Markov stage transitions · SR 26-2-inspired OOT validation &amp; OAT Tornado suite · 4-tab <code>Streamlit</code> + <code>Plotly</code> CFO/Risk simulator · <code>ruff</code>.<br /><br />
         <strong>Key Findings &amp; Verified Metrics</strong> <em>(5,000-loan, $255.02M portfolio across Consumer Unsecured, Auto &amp; SME Commercial)</em>:
         <ul>
           <li><strong>Dual-Standard Provisioning Gap:</strong> 12Q probability-weighted CECL ECL of <strong>$13.75M (5.39%)</strong> vs. IFRS 9 <strong>$12.54M (4.92%)</strong>, isolating a <strong>+$2.89M</strong> IFRS 9 SICR cliff jump under Base/Adverse/Severe weights (50/35/15).</li>
@@ -205,7 +205,7 @@ I build auditable credit risk engines, multi-currency FP&A variance & liquidity 
   <tbody>
     <tr>
       <td valign="top">
-        <strong>PwC Argentina — Tax Analyst / Acting Senior</strong><br />
+        <strong>PwC Argentina - Tax Analyst / Acting Senior</strong><br />
         <sub><em>US Asset &amp; Wealth Management Tax · Jan 2023 - Oct 2024</em></sub>
         <ul>
           <li>Led preparation and review of US federal and state tax filings for Asset &amp; Wealth Management funds under strict regulatory deadlines.</li>
