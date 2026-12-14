@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200"
+     height="260"
+     viewBox="0 0 1200 260"
+     role="img"
+     aria-label="Octavio Palacios — Data Analytics, Business Intelligence, Credit Risk &amp; Commercial Finance">
+
+  <!-- =========================================================================
+       CARP EDITORIAL HERO BANNER — OCTAVIO PALACIOS (TotoPalacios)
+       Palette:
+       - Primary Red   : #E2211C (La Banda diagonal motif, accents, active pulse)
+       - Pure White    : #FFFFFF (Primary typography, crisp contrast edge lines)
+       - Deep Carbon   : #0D1117 (GitHub Dark canvas blend)
+       - Dark Slate    : #161B22 (Elevated editorial telemetry panels)
+       - Pure Black    : #000000 (Sharp outer frame, structural shadows)
+       - Muted Silver  : #8B949E (Metadata, subtle grid, secondary copy)
+       ========================================================================= -->
+
+  <defs>
+    <clipPath id="banner-clip">
+      <rect x="2" y="2" width="1196" height="256" rx="14" />
+    </clipPath>
+
+    <!-- Subtle editorial telemetry grid -->
+    <pattern id="carp-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#8B949E" stroke-opacity="0.07" stroke-width="1" />
+    </pattern>
+
+    <!-- Main canvas gradient blending Deep Carbon & Dark Slate -->
+    <linearGradient id="canvas-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1117" />
+      <stop offset="62%" stop-color="#161B22" />
+      <stop offset="100%" stop-color="#0D1117" />
+    </linearGradient>
+
+    <!-- Iconic River Plate diagonal band ("La Banda") -->
+    <linearGradient id="la-banda-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2211C" />
+      <stop offset="65%" stop-color="#E2211C" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.92" />
+    </linearGradient>
+
+    <!-- Subtle animated horizon telemetry pulse -->
+    <linearGradient id="pulse-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E2211C" stop-opacity="0" />
+      <stop offset="45%" stop-color="#E2211C" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#E2211C" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#E2211C" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="sharp-shadow" x="-5%" y="-10%" width="115%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  <!-- Crisp outer black frame for Light & Dark mode separation -->
+  <rect x="0.5" y="0.5" width="1199" height="259" rx="15" fill="#000000" stroke="#000000" stroke-width="1" />
+
+  <g clip-path="url(#banner-clip)">
+    <!-- Deep Carbon & Dark Slate Background -->
+    <rect x="2" y="2" width="1196" height="256" fill="url(#canvas-bg)" />
+    <rect x="2" y="2" width="1196" height="256" fill="url(#carp-grid)" />
+
+    <!-- Subtle bottom kinetic wave echo from original CARP banner -->
+    <path fill="#E2211C"
+          fill-opacity="0.10"
+          d="M0 226
+             C150 212 150 212 300 226 C450 240 450 240 600 226
+             C750 212 750 212 900 226 C1050 240 1050 240 1200 226
+             C1350 212 1350 212 1500 226 C1650 240 1650 240 1800 226
+             L1800 260 L0 260 Z">
+      <animateTransform attributeName="transform"
+                        type="translate"
+                        from="0 0"
+                        to="-600 0"
+                        dur="18s"
+                        repeatCount="indefinite" />
+    </path>
+
+    <!-- Diagonal "La Banda" architectural sash (cleanly framed between identity & telemetry blocks) -->
+    <!-- Shadow behind diagonal sash -->
+    <polygon points="750,0 854,0 724,260 620,260" fill="#000000" fill-opacity="0.60" />
+    <!-- Pure White crisp leading pinstripe -->
+    <polygon points="758,0 764,0 634,260 628,260" fill="#FFFFFF" fill-opacity="0.92" />
+    <!-- Primary CARP Red Diagonal Band -->
+    <polygon points="768,0 838,0 708,260 638,260" fill="#E2211C" />
+    <!-- Pure White trailing pinstripe -->
+    <polygon points="842,0 846,0 716,260 712,260" fill="#FFFFFF" fill-opacity="0.50" />
+    <!-- Secondary subtle dark slate geometric wedge on far right -->
+    <polygon points="852,0 1200,0 1200,260 722,260" fill="#0D1117" fill-opacity="0.72" />
+
+    <!-- Left vertical CARP red anchor bar -->
+    <rect x="2" y="2" width="6" height="256" fill="#E2211C" />
+
+    <!-- Subtle animated telemetry scan line across bottom border -->
+    <rect x="-300" y="255" width="420" height="3" fill="url(#pulse-line)">
+      <animate attributeName="x" from="-420" to="1220" dur="7s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- ==================== LEFT EDITORIAL IDENTITY BLOCK ==================== -->
+    <!-- Eyebrow Pill -->
+    <g transform="translate(46, 36)">
+      <rect x="0" y="0" width="396" height="26" rx="4" fill="#161B22" stroke="#000000" stroke-width="1.2" />
+      <rect x="0" y="0" width="4" height="26" rx="1" fill="#E2211C" />
+      <circle cx="17" cy="13" r="3.5" fill="#E2211C">
+        <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite" />
+      </circle>
+      <text x="29" y="17"
+            fill="#8B949E"
+            font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+            font-size="11"
+            font-weight="600"
+            letter-spacing="1.4">
+        BUENOS AIRES, AR · EX-PWC ACTING SENIOR · UBA
+      </text>
+    </g>
+
+    <!-- Primary Name Lockup -->
+    <text x="46" y="122"
+          fill="#FFFFFF"
+          font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+          font-size="48"
+          font-weight="800"
+          letter-spacing="-0.6">
+      OCTAVIO PALACIOS
+    </text>
+
+    <!-- Accent underline bar -->
+    <rect x="46" y="138" width="96" height="4" rx="2" fill="#E2211C" />
+    <rect x="148" y="138" width="28" height="4" rx="2" fill="#FFFFFF" />
+    <rect x="182" y="138" width="12" height="4" rx="2" fill="#8B949E" />
+
+    <!-- Role Focus -->
+    <text x="46" y="174"
+          fill="#FFFFFF"
+          font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif"
+          font-size="15.5"
+          font-weight="600"
+          letter-spacing="0.1">
+      Data Analytics · Business Intelligence · Credit Risk · Commercial Finance
+    </text>
+
+    <!-- Handle & Stack Metadata -->
+    <text x="46" y="204"
+          fill="#8B949E"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+          font-size="11.5"
+          font-weight="500">
+      github.com/TotoPalacios  |  Python · DuckDB · SQL · Power BI · Tableau · Streamlit
+    </text>
+
+    <!-- ==================== RIGHT TELEMETRY SNAPSHOT PANEL ==================== -->
+    <g transform="translate(848, 34)" filter="url(#sharp-shadow)">
+      <!-- Card shell -->
+      <rect x="0" y="0" width="314" height="192" rx="10" fill="#161B22" stroke="#000000" stroke-width="1.5" />
+      <!-- Top header strip -->
+      <path d="M0 10 Q0 0 10 0 L304 0 Q314 0 314 10 L314 32 L0 32 Z" fill="#0D1117" />
+      <rect x="0" y="31" width="314" height="1" fill="#000000" />
+      <rect x="14" y="11" width="8" height="8" rx="1.5" fill="#E2211C" />
+      <text x="30" y="20"
+            fill="#FFFFFF"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            font-size="11"
+            font-weight="700"
+            letter-spacing="1.2">
+        PORTFOLIO TELEMETRY
+      </text>
+      <text x="300" y="20"
+            text-anchor="end"
+            fill="#8B949E"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+            font-size="10">
+        LIVE AUDIT
+      </text>
+
+      <!-- 2x2 Metric Grid -->
+      <!-- Metric 1 -->
+      <rect x="14" y="44" width="138" height="62" rx="6" fill="#0D1117" stroke="#000000" stroke-width="1" />
+      <text x="24" y="69"
+            fill="#E2211C"
+            font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="21"
+            font-weight="800">
+        5 Engines
+      </text>
+      <text x="24" y="88"
+            fill="#8B949E"
+            font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="10.5"
+            font-weight="600">
+        Production Quant &amp; BI
+      </text>
+
+      <!-- Metric 2 -->
+      <rect x="162" y="44" width="138" height="62" rx="6" fill="#0D1117" stroke="#000000" stroke-width="1" />
+      <text x="172" y="69"
+            fill="#FFFFFF"
+            font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="21"
+            font-weight="800">
+        94 Tests
+      </text>
+      <text x="172" y="88"
+            fill="#8B949E"
+            font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="10.5"
+            font-weight="600">
+        Automated pytest Gates
+      </text>
+
+      <!-- Metric 3 -->
+      <rect x="14" y="116" width="138" height="62" rx="6" fill="#0D1117" stroke="#000000" stroke-width="1" />
+      <text x="24" y="141"
+            fill="#FFFFFF"
+            font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="21"
+            font-weight="800">
+        9.59M+
+      </text>
+      <text x="24" y="160"
+            fill="#8B949E"
+            font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="10.5"
+            font-weight="600">
+        DuckDB Loan Snapshots
+      </text>
+
+      <!-- Metric 4 -->
+      <rect x="162" y="116" width="138" height="62" rx="6" fill="#0D1117" stroke="#000000" stroke-width="1" />
+      <text x="172" y="141"
+            fill="#E2211C"
+            font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="21"
+            font-weight="800">
+        US GAAP
+      </text>
+      <text x="172" y="160"
+            fill="#8B949E"
+            font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+            font-size="10.5"
+            font-weight="600">
+        CECL · IFRS 9 · FP&amp;A
+      </text>
+    </g>
+  </g>
+</svg>
