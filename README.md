@@ -75,7 +75,7 @@ Unified stack: DuckDB, Python &amp; BI pipeline
   <thead>
     <tr>
       <th align="left" width="100%">
-        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine">02 · FP&amp;A PVM+FX Variance Bridge &amp; Stochastic Cash Flow Engine</a>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine">02 · FP&amp;A PVM+FX Variance Bridge &amp; Stochastic Cash Flow Engine - 🚧 WIP 🚧 </a>
         <br /><br />
         <img src="https://img.shields.io/badge/CORPORATE%20FP%26A-E2211C?style=flat-square&logoColor=FFFFFF" alt="Corporate FP&A" />
         <img src="https://img.shields.io/badge/Treasury%20%26%20Monte%20Carlo-161B22?style=flat-square&logoColor=FFFFFF" alt="Monte Carlo" />
