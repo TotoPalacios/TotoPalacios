@@ -1,0 +1,47 @@
+{
+  "theme": "carp",
+  "themes": {
+    "carp": {
+      "background": "#0D1117",
+      "border": "#161B22",
+      "accent": "#E2211C",
+      "title": "#FFFFFF",
+      "subtitle": "#8B949E",
+      "spoke": "#8B949E",
+      "node_default": "#E2211C",
+      "edge_default": "#E2211C",
+      "pulse": "#E2211C",
+      "label_backdrop": "#000000"
+    }
+  },
+  "canvas": { "width": 820, "height": 548, "animate": true },
+  "header": {
+    "eyebrow": "MAPA DE PROYECTOS",
+    "title": "Todo lo que construyo y cómo se conecta",
+    "subtitle": "Nodos cercanos comparten flujos financieros y de datos; las líneas unen stack y dominio."
+  },
+  "user": {
+    "username": "totopalacios",
+    "display_name": "Octavio Palacios",
+    "avatar": "https://avatars.githubusercontent.com/u/225804803?u=6cf9219451dad88970542e8e2035059a26cfdb28&v=4",
+    "center_x": 414,
+    "center_y": 345,
+    "avatar_radius": 36,
+    "pulse_radius": 46
+  },
+  "projects": [
+    { "id": "vintage", "label": "credit-vintage-risk-engine", "x": 184, "y": 255, "radius": 12.0, "color": "#E2211C" },
+    { "id": "cecl",    "label": "cecl-macro-stress-engine",   "x": 549, "y": 265, "radius": 12.0, "color": "#E2211C" },
+    { "id": "seller",  "label": "seller-financial-insights",  "x": 619, "y": 385, "radius": 12.0, "color": "#FFFFFF" },
+    { "id": "fpa",     "label": "fpa-variance-cashflow",      "x": 489, "y": 485, "radius": 12.0, "color": "#E2211C" },
+    { "id": "chess",   "label": "chess-fraud-detection",      "x": 604, "y": 155, "radius": 12.0, "color": "#8B949E" }
+  ],
+  "edges": [
+    { "from": "vintage", "to": "cecl",    "color": "#E2211C", "dur": "3.8s", "begin": "1.5s", "curve_offset": -22 },
+    { "from": "cecl",    "to": "fpa",     "color": "#E2211C", "dur": "4.2s", "begin": "1.9s", "curve_offset": 18  },
+    { "from": "cecl",    "to": "seller",  "color": "#FFFFFF", "dur": "4.6s", "begin": "2.3s", "curve_offset": -14 },
+    { "from": "fpa",     "to": "seller",  "color": "#FFFFFF", "dur": "5.0s", "begin": "2.7s", "curve_offset": 16  },
+    { "from": "vintage", "to": "fpa",     "color": "#E2211C", "dur": "5.4s", "begin": "3.1s", "curve_offset": 28  },
+    { "from": "cecl",    "to": "chess",   "color": "#8B949E", "dur": "6.0s", "begin": "3.5s", "curve_offset": -18 }
+  ]
+}
