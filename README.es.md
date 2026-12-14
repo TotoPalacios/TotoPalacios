@@ -36,13 +36,13 @@ Stack unificado: pipeline con DuckDB, Python y BI
 
 ## 02 · Proyectos en Detalle
 
-### Motores Core de Finanzas Cuantitativas y Riesgo
+### Motores Fundamentales de Finanzas Cuantitativas y Riesgo
 
 <table width="100%">
   <thead>
     <tr>
       <th align="left" width="100%">
-        <a href="https://github.com/TotoPalacios/cecl-macro-stress-engine">01 · Motor de Stress Testing Macroeconómico CECL e IFRS 9</a>
+        <a href="https://github.com/TotoPalacios/cecl-macro-stress-engine">01 · Motor de Stress Testing Macroeconómico bajo CECL e IFRS 9</a>
         <br /><br />
         <img src="https://img.shields.io/badge/FLAGSHIP-E2211C?style=flat-square&logoColor=FFFFFF" alt="Flagship" />
         <img src="https://img.shields.io/badge/Credit%20Risk%20%26%20Capital-161B22?style=flat-square&logoColor=FFFFFF" alt="Credit Risk" />
@@ -54,13 +54,11 @@ Stack unificado: pipeline con DuckDB, Python y BI
   <tbody>
     <tr>
       <td>
-        <strong>Problema:</strong> Cuantificar reservas por pérdidas crediticias bajo doble estándar contable (US GAAP CECL ASC 326 vs. efecto cliff SICR de IFRS 9), conciliar roll-forwards trimestrales de ACL (Allowance for Credit Losses) y estresar el P&amp;L bancario junto con los ratios de capital CET1 de Basilea III bajo distintos escenarios macroeconómicos.<br /><br />
-        <strong>Arquitectura y Stack:</strong> <code>Python 3.12+</code> · <code>DuckDB</code> · <code>PyArrow/Parquet</code> · <code>statsmodels</code> (9 modelos satélite macro logit-OLS por segmento y target) · <code>SciPy</code> · <code>scikit-learn</code> · transiciones estocásticas de Markov 3x3 para stages IFRS 9 · suite de validación OOT inspirada en SR 26-2 y sensibilidad OAT Tornado · simulador de 4 solapas en <code>Streamlit</code> + <code>Plotly</code> · <code>Ruff</code>.<br /><br />
-        <strong>Resultados Verificados</strong> <em>(cartera de 5,000 préstamos por $255.02M en Consumer Unsecured, Auto y SME Commercial)</em>:
-        <ul>
-          <li><strong>Brecha de Provisionamiento Dual:</strong> ECL ponderado a 12Q de <strong>$13.75M (5.39%)</strong> en CECL vs. <strong>$12.54M (4.92%)</strong> en IFRS 9, aislando un salto por efecto cliff SICR de <strong>+$2.89M</strong> en IFRS 9 con ponderaciones 50/35/15 (Base/Adverso/Severo).</li>
-          <li><strong>Roll-Forward de ACL y Sensibilidad de Capital:</strong> Concilia <code>ACL Inicial + Provisión - Castigos + Recuperos = ACL Final</code>; el escenario Severo lleva el piso de CET1 a <strong>6.07%</strong> (CECL) / <strong>5.32%</strong> (IFRS 9), por debajo del mínimo regulatorio de Basilea III (7.0% + CCB).</li>
-          <li><strong>Validación y Drivers Tornado:</strong> <strong>9/9 PASS</strong> en todos los gates de diagnóstico de modelos satélite (MAPE OOT cronológico a 16Q de <code>0.92%-9.52%</code>, todos los VIF macro <code>&lt; 5.0</code>); el pico de desempleo (+/-150 bps) genera una variación de <strong>$9.20M</strong> en CECL ponderado y <strong>584.5 bps</strong> en el piso de CET1 bajo escenario Severo.</li>
+        <strong>Problema:</strong> Estimar las provisiones por pérdidas crediticias bajo los marcos contables US GAAP (CECL, ASC 326) e IFRS 9, contemplando el incremento abrupto de provisiones asociado a un aumento significativo del riesgo crediticio (SICR). Conciliar las variaciones trimestrales de la ACL (Allowance for Credit Losses) y evaluar el impacto de distintos escenarios macroeconómicos sobre los resultados bancarios (P&ampL) y los ratios de capital CET1 bajo Basilea III..<br /><br />
+        <strong>Arquitectura y Stack:</strong> <code>Python 3.12+</code> · <code>DuckDB</code> · <code>PyArrow/Parquet</code> · <code>statsmodels</code> (9 modelos satélite macro logit-OLS por segmento y target) · <code>SciPy</code> · <code>scikit-learn</code> · transiciones estocásticas de Markov 3x3 para etapas de IFRS 9 · suite de validación OOT (Out-of-Time) inspirada en SR 26-2 y sensibilidad OAT mediante diagramas Tornado · simulador de 4 solapas en <code>Streamlit</code> + <code>Plotly</code> · <code>Ruff</code>.<br /><br />
+        <strong>Resultados Verificados</strong> <em>(cartera de 5,000 préstamos por $255.02M en los segmentos Consumer Unsecured, Auto y SME Commercial)</em>:
+
+<ul>   <li><strong>Diferencias de Provisionamiento entre Marcos Contables:</strong> El ECL ponderado a 12 trimestres alcanza <strong>$13.75M (5.39%)</strong> bajo CECL frente a <strong>$12.54M (4.92%)</strong> bajo IFRS 9. Se identifica un incremento de <strong>+$2.89M</strong> en IFRS 9 asociado al efecto cliff de SICR, con ponderaciones de escenarios de 50/35/15 (Base/Adverso/Severo).</li>   <li><strong>Conciliación de ACL e Impacto en el Capital:</strong> Conciliación de <code>ACL Inicial + Provisión - Castigos + Recuperos = ACL Final</code>. Bajo el escenario Severo, el CET1 alcanza un mínimo de <strong>6.07%</strong> (CECL) y <strong>5.32%</strong> (IFRS 9), por debajo del umbral regulatorio de Basilea III (7.0% + CCB).</li>   <li><strong>Validación de Modelos y Análisis de Sensibilidad:</strong> <strong>9/9 PASS</strong> en los controles de diagnóstico de los modelos satélite (MAPE OOT cronológico a 16 trimestres de <code>0.92%-9.52%</code> y todos los VIF macroeconómicos <code>&lt; 5.0</code>). Una variación de ±150 puntos básicos en el desempleo genera un cambio de <strong>$9.20M</strong> en el ECL ponderado bajo CECL y de <strong>584.5 puntos básicos</strong> en el CET1 mínimo bajo el escenario Severo.</li> 
         </ul>
         <a href="https://cecl-macro-stress-engine.streamlit.app/"><img src="./assets/cecl-simulator-preview.es.png" alt="Simulador de Stress Testing CECL e IFRS 9" width="100%" /></a>
         <br /><br />
