@@ -17,8 +17,8 @@
   "canvas": { "width": 820, "height": 548, "animate": true },
   "header": {
     "eyebrow": "MAPA DE PROYECTOS",
-    "title": "Todo lo que construyo y cómo se conecta",
-    "subtitle": "Nodos cercanos comparten flujos financieros y de datos; las líneas unen stack y dominio."
+    "title": "Mis proyectos y cómo se relacionan",
+    "subtitle": "Cada proyecto forma parte de un ecosistema de herramientas, tecnologías y áreas de conocimiento conectadas entre sí."
   },
   "user": {
     "username": "totopalacios",

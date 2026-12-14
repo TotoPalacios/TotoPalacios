@@ -16,8 +16,8 @@
   </defs>
   <rect x="1" y="1" width="818" height="546" rx="12" fill="#0D1117" stroke="#161B22" stroke-width="2" />
   <text x="24" y="34" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="12" letter-spacing=".14em" fill="#E2211C">MAPA DE PROYECTOS</text>
-  <text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',sans-serif" font-size="26" font-weight="700" letter-spacing="-.02em" fill="#FFFFFF">Todo lo que construyo y cómo se conecta</text>
-  <text x="24" y="88" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',sans-serif" font-size="14" fill="#8B949E">Nodos cercanos comparten flujos financieros y de datos; las líneas unen stack y dominio.</text>
+  <text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',sans-serif" font-size="26" font-weight="700" letter-spacing="-.02em" fill="#FFFFFF">Mis proyectos y cómo se relacionan</text>
+  <text x="24" y="88" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',sans-serif" font-size="13.5" fill="#8B949E"><tspan x="24" dy="0">Cada proyecto forma parte de un ecosistema de herramientas, tecnologías y áreas</tspan><tspan x="24" dy="18">de conocimiento conectadas entre sí.</tspan></text>
   <line x1="414" y1="345" x2="184" y2="255" stroke="#8B949E" stroke-opacity=".35" stroke-width="1.3" class="draw" pathLength="1" style="animation-delay:0.00s" />
   <line x1="414" y1="345" x2="549" y2="265" stroke="#8B949E" stroke-opacity=".35" stroke-width="1.3" class="draw" pathLength="1" style="animation-delay:0.04s" />
   <line x1="414" y1="345" x2="619" y2="385" stroke="#8B949E" stroke-opacity=".35" stroke-width="1.3" class="draw" pathLength="1" style="animation-delay:0.08s" />
