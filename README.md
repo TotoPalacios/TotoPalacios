@@ -1,22 +1,16 @@
 <img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - CARP Visual Banner" />
 
-<div align="center">
-
 # Octavio Palacios
 
 **Quantitative Risk Engines · Corporate FP&A Models · Analytical Warehouses · Executive BI**
 
-I build reproducible, test-verified financial modeling engines, SQL/DuckDB analytical warehouses, and interactive decision simulators in **Python**.<br />
-From dual-standard CECL/IFRS 9 macro stress testing and PVM+FX variance bridges to consumer credit scorecards and calibrated ML pipelines.
-
-<br />
+<p align="justify">
+I build reproducible, test-verified financial modeling engines, SQL/DuckDB analytical warehouses, and interactive decision simulators in <strong>Python</strong> - spanning dual-standard CECL/IFRS 9 macro stress testing, multi-currency PVM+FX variance bridges, consumer credit scorecards, and calibrated ML pipelines.
+</p>
 
 [![Tableau Public](https://img.shields.io/badge/Tableau%20Public-Live%20Dashboards-0D1117?style=for-the-badge&logo=tableau&logoColor=FFFFFF&labelColor=E2211C)](https://public.tableau.com/app/profile/octavio.palacios)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Octavio%20Palacios-0D1117?style=for-the-badge&logo=linkedin&logoColor=E2211C&labelColor=161B22)](https://www.linkedin.com/in/palaciosoctavio/)
-[![Email](https://img.shields.io/badge/Email-palaciosoctavio%40outlook.com-0D1117?style=for-the-badge&logo=microsoftoutlook&logoColor=FFFFFF&labelColor=161B22)](mailto:palaciosoctavio@outlook.com)
 [![Location](https://img.shields.io/badge/Buenos%20Aires%2C%20AR-0D1117?style=for-the-badge&logo=googlemaps&logoColor=E2211C&labelColor=000000)](https://github.com/TotoPalacios)
-
-</div>
 
 <br />
 
@@ -24,13 +18,9 @@ From dual-standard CECL/IFRS 9 macro stress testing and PVM+FX variance bridges 
 
 ## 01 · Project Map
 
-<div align="center">
+<img src="./assets/map-carp.svg" width="100%" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
 
-<img src="./assets/map-carp.svg" width="960" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
-
-</div>
-
-> **Architecture across the map:** Closer nodes share tighter financial and data workflows across a unified **DuckDB / Parquet -> Python Modeling & Validation -> Interactive BI** pipeline. **CARP Red (`#E2211C`)** marks core Credit Risk & Corporate FP&A engines (`cecl-macro-stress-engine`, `credit-vintage-risk-engine`, `fpa-variance-cashflow-engine`), **White (`#FFFFFF`)** marks commercial & embedded fintech BI (`seller-financial-insights`), and **Silver (`#8B949E`)** marks statistical anomaly detection & calibrated ML (`chess-fraud-detection`).
+<sub><strong>Red:</strong> Credit Risk &amp; FP&amp;A &nbsp;·&nbsp; <strong>White:</strong> Commercial BI &nbsp;·&nbsp; <strong>Silver:</strong> Anomaly ML &nbsp;·&nbsp; Unified DuckDB, Python &amp; BI pipeline.</sub>
 
 <br />
 

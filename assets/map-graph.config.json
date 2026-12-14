@@ -14,7 +14,7 @@
       "label_backdrop": "#000000"
     }
   },
-  "canvas": { "width": 960, "height": 600, "animate": true },
+  "canvas": { "width": 820, "height": 548, "animate": true },
   "header": {
     "eyebrow": "PROJECT MAP",
     "title": "Everything I build, and how it connects",
@@ -24,17 +24,17 @@
     "username": "totopalacios",
     "display_name": "Octavio Palacios",
     "avatar": "https://avatars.githubusercontent.com/u/225804803?u=6cf9219451dad88970542e8e2035059a26cfdb28&v=4",
-    "center_x": 450,
+    "center_x": 414,
     "center_y": 345,
-    "avatar_radius": 34,
-    "pulse_radius": 44
+    "avatar_radius": 36,
+    "pulse_radius": 46
   },
   "projects": [
-    { "id": "vintage", "label": "credit-vintage-risk-engine", "x": 220, "y": 255, "radius": 11.5, "color": "#E2211C" },
-    { "id": "cecl",    "label": "cecl-macro-stress-engine",   "x": 585, "y": 265, "radius": 11.5, "color": "#E2211C" },
-    { "id": "seller",  "label": "seller-financial-insights",  "x": 655, "y": 385, "radius": 11.5, "color": "#FFFFFF" },
-    { "id": "fpa",     "label": "fpa-variance-cashflow",      "x": 525, "y": 485, "radius": 11.5, "color": "#E2211C" },
-    { "id": "chess",   "label": "chess-fraud-detection",      "x": 640, "y": 155, "radius": 11.5, "color": "#8B949E" }
+    { "id": "vintage", "label": "credit-vintage-risk-engine", "x": 184, "y": 255, "radius": 12.0, "color": "#E2211C" },
+    { "id": "cecl",    "label": "cecl-macro-stress-engine",   "x": 549, "y": 265, "radius": 12.0, "color": "#E2211C" },
+    { "id": "seller",  "label": "seller-financial-insights",  "x": 619, "y": 385, "radius": 12.0, "color": "#FFFFFF" },
+    { "id": "fpa",     "label": "fpa-variance-cashflow",      "x": 489, "y": 485, "radius": 12.0, "color": "#E2211C" },
+    { "id": "chess",   "label": "chess-fraud-detection",      "x": 604, "y": 155, "radius": 12.0, "color": "#8B949E" }
   ],
   "edges": [
     { "from": "vintage", "to": "cecl",    "color": "#E2211C", "dur": "3.8s", "begin": "1.5s", "curve_offset": -22 },
