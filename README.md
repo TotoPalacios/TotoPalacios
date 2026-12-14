@@ -1,6 +1,6 @@
-<img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - CARP Visual Banner" />
+<h1 align="center">Octavio Palacios</h1>
 
-# Octavio Palacios
+<img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - CARP Visual Banner" />
 
 **Quantitative Risk Engines · Corporate FP&A Models · Analytical Warehouses · Executive BI**
 
@@ -20,7 +20,12 @@ I build reproducible, test-verified financial modeling engines, SQL/DuckDB analy
 
 <img src="./assets/map-carp.svg" width="100%" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
 
-<sub><img src="./assets/swatch-red.svg" width="11" height="11" alt="Red swatch" /> <strong>Red</strong> (<code>#E2211C</code>): Credit Risk &amp; FP&amp;A &nbsp;·&nbsp; <img src="./assets/swatch-white.svg" width="11" height="11" alt="White swatch" /> <strong>White</strong> (<code>#FFFFFF</code>): Commercial BI &nbsp;·&nbsp; <img src="./assets/swatch-silver.svg" width="11" height="11" alt="Silver swatch" /> <strong>Silver</strong> (<code>#8B949E</code>): Anomaly ML &nbsp;·&nbsp; Unified DuckDB, Python &amp; BI pipeline.</sub>
+<sub>
+<img src="./assets/swatch-red.svg" width="11" height="11" alt="Red swatch" /> <strong>Red</strong> (<code>#E2211C</code>): Credit Risk &amp; FP&amp;A<br />
+<img src="./assets/swatch-white.svg" width="11" height="11" alt="White swatch" /> <strong>White</strong> (<code>#FFFFFF</code>): Commercial BI<br />
+<img src="./assets/swatch-silver.svg" width="11" height="11" alt="Silver swatch" /> <strong>Silver</strong> (<code>#8B949E</code>): Anomaly ML<br /><br />
+Unified stack: DuckDB, Python &amp; BI pipeline
+</sub>
 
 <br />
 
