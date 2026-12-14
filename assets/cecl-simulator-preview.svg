@@ -29,7 +29,7 @@
     <circle cx="52" cy="18.5" r="5" fill="#8B949E" fill-opacity="0.45" />
     <rect x="76" y="8" width="380" height="21" rx="4" fill="#0D1117" stroke="#000000" stroke-width="1" />
     <text x="88" y="22" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Consolas, monospace" font-size="10.5">
-      https://&lt;your-app-name&gt;.streamlit.app
+      https://cecl-macro-stress-engine.streamlit.app
     </text>
     <rect x="920" y="8" width="182" height="21" rx="4" fill="#E2211C" />
     <text x="1011" y="22" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="700">

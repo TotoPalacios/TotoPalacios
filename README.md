@@ -54,13 +54,12 @@ I build reproducible, test-verified financial modeling engines, SQL/DuckDB analy
           <li><strong>ACL Roll-Forward &amp; Capital Sensitivity:</strong> Reconciles <code>Beginning ACL + Provision - Charge-Offs + Recoveries = Ending ACL</code>; Severe stress compresses trough CET1 to <strong>6.07%</strong> (CECL) / <strong>5.32%</strong> (IFRS 9) vs. the 7.0% Basel III minimum + CCB benchmark.</li>
           <li><strong>Validation &amp; Tornado Drivers:</strong> <strong>9/9 PASS</strong> across all satellite diagnostic gates (16Q chronological OOT MAPE <code>0.92%-9.52%</code>, all macro VIFs <code>&lt; 5.0</code>); Peak Unemployment (+/-150 bps) drives a <strong>$9.20M</strong> weighted CECL swing and <strong>584.5 bps</strong> Severe CET1 swing.</li>
         </ul>
-        <!-- Visual Preview: Drop your real dashboard screenshot/GIF at assets/cecl-simulator-preview.png (or .gif), update the img src below, and paste your live *.streamlit.app URL in both links -->
-        <a href="https://YOUR-APP-NAME.streamlit.app"><img src="./assets/cecl-simulator-preview.svg" width="100%" alt="CECL &amp; IFRS 9 Interactive Streamlit Simulator Preview" /></a>
+        <!-- Visual Preview: Drop a real screenshot/GIF at assets/cecl-simulator-preview.png (or .gif) to replace the SVG preview -->
+        <a href="https://cecl-macro-stress-engine.streamlit.app/"><img src="./assets/cecl-simulator-preview.svg" width="100%" alt="CECL &amp; IFRS 9 Interactive Streamlit Simulator Preview" /></a>
         <br /><br />
         <a href="https://github.com/TotoPalacios/cecl-macro-stress-engine"><img src="https://img.shields.io/badge/View%20Repository-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="View Repository" /></a>
         <a href="https://github.com/TotoPalacios/cecl-macro-stress-engine/blob/main/src/cecl_macro_stress_engine/validation.py"><img src="https://img.shields.io/badge/MRM%20Validation%20Suite-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Validation Suite" /></a>
-        <!-- TODO: Paste your deployed Streamlit Community Cloud URL below once live -->
-        <a href="https://YOUR-APP-NAME.streamlit.app"><img src="https://img.shields.io/badge/Live%20Streamlit%20Simulator-Launch%20App-0D1117?style=flat-square&logo=streamlit&logoColor=E2211C&labelColor=161B22" alt="Live Streamlit Simulator" /></a>
+        <a href="https://cecl-macro-stress-engine.streamlit.app/"><img src="https://img.shields.io/badge/Live%20Streamlit%20Simulator-Launch%20App-0D1117?style=flat-square&logo=streamlit&logoColor=E2211C&labelColor=161B22" alt="Live Streamlit Simulator" /></a>
       </td>
     </tr>
   </tbody>
