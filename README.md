@@ -20,7 +20,7 @@ I build reproducible, test-verified financial modeling engines, SQL/DuckDB analy
 
 <img src="./assets/map-carp.svg" width="100%" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
 
-<sub><strong>Red:</strong> Credit Risk &amp; FP&amp;A &nbsp;·&nbsp; <strong>White:</strong> Commercial BI &nbsp;·&nbsp; <strong>Silver:</strong> Anomaly ML &nbsp;·&nbsp; Unified DuckDB, Python &amp; BI pipeline.</sub>
+<sub><img src="./assets/swatch-red.svg" width="11" height="11" alt="Red swatch" /> <strong>Red</strong> (<code>#E2211C</code>): Credit Risk &amp; FP&amp;A &nbsp;·&nbsp; <img src="./assets/swatch-white.svg" width="11" height="11" alt="White swatch" /> <strong>White</strong> (<code>#FFFFFF</code>): Commercial BI &nbsp;·&nbsp; <img src="./assets/swatch-silver.svg" width="11" height="11" alt="Silver swatch" /> <strong>Silver</strong> (<code>#8B949E</code>): Anomaly ML &nbsp;·&nbsp; Unified DuckDB, Python &amp; BI pipeline.</sub>
 
 <br />
 
