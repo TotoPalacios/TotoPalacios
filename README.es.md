@@ -8,7 +8,7 @@
 **Motores de Riesgo Cuantitativo · Modelos de FP&A Corporativo · Warehouses Analíticos · BI Ejecutivo**
 
 <p align="justify">
-Construyo motores reproducibles y testeados de modelado financiero, warehouses analíticos en SQL/DuckDB y simuladores interactivos de decisión en <strong>Python</strong> - abarcando stress testing macroeconómico dual CECL/IFRS 9, bridges de varianza multimoneda PVM+FX, scorecards de riesgo crediticio y pipelines de ML calibrado.
+Desarrollo motores de modelado financiero reproducibles y validados con tests automatizados, warehouses analíticos en SQL/DuckDB y simuladores interactivos en <strong>Python</strong>: desde stress testing macroeconómico dual CECL/IFRS 9 y bridges de desvíos multimoneda PVM+FX hasta scorecards de riesgo crediticio y pipelines de ML calibrado.
 </p>
 
 [![Tableau Public](https://img.shields.io/badge/Tableau%20Public-Dashboards%20en%20Vivo-0D1117?style=for-the-badge&logo=tableau&logoColor=FFFFFF&labelColor=E2211C)](https://public.tableau.com/app/profile/octavio.palacios)
@@ -27,7 +27,7 @@ Construyo motores reproducibles y testeados de modelado financiero, warehouses a
 <img src="./assets/swatch-red.svg" width="11" height="11" alt="Muestra roja" /> <strong>Rojo</strong> (<code>#E2211C</code>): Credit Risk &amp; FP&amp;A<br />
 <img src="./assets/swatch-white.svg" width="11" height="11" alt="Muestra blanca" /> <strong>Blanco</strong> (<code>#FFFFFF</code>): BI Comercial<br />
 <img src="./assets/swatch-silver.svg" width="11" height="11" alt="Muestra plateada" /> <strong>Plateado</strong> (<code>#8B949E</code>): ML de Anomalías<br /><br />
-Stack unificado: pipeline en DuckDB, Python y BI
+Stack unificado: pipeline con DuckDB, Python y BI
 </sub>
 
 <br />
@@ -54,18 +54,18 @@ Stack unificado: pipeline en DuckDB, Python y BI
   <tbody>
     <tr>
       <td>
-        <strong>Problema:</strong> Cuantificar reservas de pérdida crediticia bajo doble estándar contable (US GAAP CECL ASC 326 vs. efecto cliff SICR de IFRS 9), conciliar roll-forwards trimestrales de ACL (Allowance for Credit Losses) y estresar el P&amp;L bancario y los ratios de capital CET1 de Basilea III ante escenarios macroeconómicos adversos.<br /><br />
-        <strong>Arquitectura y Stack:</strong> <code>Python 3.12+</code> · <code>DuckDB</code> · <code>PyArrow/Parquet</code> · <code>statsmodels</code> (9 modelos satélite macro logit-OLS por segmento y target) · <code>SciPy</code> · <code>scikit-learn</code> · transiciones estocásticas de Markov 3x3 para stages IFRS 9 · suite de validación OOT inspirada en SR 26-2 y sensibilidad OAT Tornado · simulador en <code>Streamlit</code> + <code>Plotly</code> de 4 pestañas · <code>Ruff</code>.<br /><br />
+        <strong>Problema:</strong> Cuantificar reservas por pérdidas crediticias bajo doble estándar contable (US GAAP CECL ASC 326 vs. efecto cliff SICR de IFRS 9), conciliar roll-forwards trimestrales de ACL (Allowance for Credit Losses) y estresar el P&amp;L bancario junto con los ratios de capital CET1 de Basilea III bajo distintos escenarios macroeconómicos.<br /><br />
+        <strong>Arquitectura y Stack:</strong> <code>Python 3.12+</code> · <code>DuckDB</code> · <code>PyArrow/Parquet</code> · <code>statsmodels</code> (9 modelos satélite macro logit-OLS por segmento y target) · <code>SciPy</code> · <code>scikit-learn</code> · transiciones estocásticas de Markov 3x3 para stages IFRS 9 · suite de validación OOT inspirada en SR 26-2 y sensibilidad OAT Tornado · simulador de 4 solapas en <code>Streamlit</code> + <code>Plotly</code> · <code>Ruff</code>.<br /><br />
         <strong>Resultados Verificados</strong> <em>(cartera de 5,000 préstamos por $255.02M en Consumer Unsecured, Auto y SME Commercial)</em>:
         <ul>
-          <li><strong>Brecha de Provisionamiento Dual:</strong> ECL ponderado a 12Q bajo CECL de <strong>$13.75M (5.39%)</strong> vs. IFRS 9 de <strong>$12.54M (4.92%)</strong>, aislando un salto cliff SICR de <strong>+$2.89M</strong> en IFRS 9 bajo ponderaciones 50/35/15 (Base/Adverso/Severo).</li>
-          <li><strong>Roll-Forward de ACL y Sensibilidad de Capital:</strong> Concilia <code>ACL Inicial + Provisión - Castigos + Recuperos = ACL Final</code>; el escenario Severo comprime el CET1 mínimo a <strong>6.07%</strong> (CECL) / <strong>5.32%</strong> (IFRS 9) frente al umbral de 7.0% mínimo + CCB de Basilea III.</li>
-          <li><strong>Validación y Drivers Tornado:</strong> <strong>9/9 PASS</strong> en todos los gates de diagnóstico de modelos satélite (MAPE OOT cronológico a 16Q de <code>0.92%-9.52%</code>, todos los VIF macro <code>&lt; 5.0</code>); el Pico de Desempleo (+/-150 bps) genera una variación de <strong>$9.20M</strong> en CECL ponderado y <strong>584.5 bps</strong> en el CET1 mínimo Severo.</li>
+          <li><strong>Brecha de Provisionamiento Dual:</strong> ECL ponderado a 12Q de <strong>$13.75M (5.39%)</strong> en CECL vs. <strong>$12.54M (4.92%)</strong> en IFRS 9, aislando un salto por efecto cliff SICR de <strong>+$2.89M</strong> en IFRS 9 con ponderaciones 50/35/15 (Base/Adverso/Severo).</li>
+          <li><strong>Roll-Forward de ACL y Sensibilidad de Capital:</strong> Concilia <code>ACL Inicial + Provisión - Castigos + Recuperos = ACL Final</code>; el escenario Severo lleva el piso de CET1 a <strong>6.07%</strong> (CECL) / <strong>5.32%</strong> (IFRS 9), por debajo del mínimo regulatorio de Basilea III (7.0% + CCB).</li>
+          <li><strong>Validación y Drivers Tornado:</strong> <strong>9/9 PASS</strong> en todos los gates de diagnóstico de modelos satélite (MAPE OOT cronológico a 16Q de <code>0.92%-9.52%</code>, todos los VIF macro <code>&lt; 5.0</code>); el pico de desempleo (+/-150 bps) genera una variación de <strong>$9.20M</strong> en CECL ponderado y <strong>584.5 bps</strong> en el piso de CET1 bajo escenario Severo.</li>
         </ul>
         <a href="https://cecl-macro-stress-engine.streamlit.app/"><img src="./assets/cecl-simulator-preview.es.png" alt="Simulador de Stress Testing CECL e IFRS 9" width="100%" /></a>
         <br /><br />
         <a href="https://github.com/TotoPalacios/cecl-macro-stress-engine"><img src="https://img.shields.io/badge/Ver%20Repositorio-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="Ver Repositorio" /></a>
-        <a href="https://github.com/TotoPalacios/cecl-macro-stress-engine/blob/main/src/cecl_macro_stress_engine/validation.py"><img src="https://img.shields.io/badge/Suite%20Validaci%C3%B3n%20MRM-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Suite de Validación" /></a>
+        <a href="https://github.com/TotoPalacios/cecl-macro-stress-engine/blob/main/src/cecl_macro_stress_engine/validation.py"><img src="https://img.shields.io/badge/Suite%20de%20Validaci%C3%B3n%20MRM-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Suite de Validación" /></a>
         <a href="https://cecl-macro-stress-engine.streamlit.app/"><img src="https://img.shields.io/badge/Simulador%20Streamlit-Abrir%20App-0D1117?style=flat-square&logo=streamlit&logoColor=E2211C&labelColor=161B22" alt="Simulador Streamlit en Vivo" /></a>
       </td>
     </tr>
@@ -90,16 +90,16 @@ Stack unificado: pipeline en DuckDB, Python y BI
   <tbody>
     <tr>
       <td>
-        <strong>Problema:</strong> Descomponer la varianza multimoneda Budget vs. Actual de ingresos y margen bruto en efectos operativos exactos vs. tipo de cambio (FX), conectando capital de trabajo en 3 estados US GAAP (DSO/DPO) con proyecciones basadas en drivers y riesgo probabilístico de liquidez.<br /><br />
-        <strong>Arquitectura y Stack:</strong> <code>Python 3.13</code> · <code>DuckDB</code> + <code>PyArrow/Parquet</code> (<code>FPAWarehouse</code> con 5 vistas/marts en SQL) · <code>NumPy</code> · <code>Pandas</code> · <code>SciPy</code> (descomposición de Cholesky PSD para shocks correlacionados de 5 factores) · <code>Streamlit</code> · <code>Plotly</code> · <code>Ruff</code>.<br /><br />
-        <strong>Resultados Verificados</strong> <em>(modelo multirregional de 24 meses: US/USD, Brazil/BRL, Mexico/MXN en Marketplace, Payments y Merchant Services)</em>:
+        <strong>Problema:</strong> Descomponer los desvíos multimoneda (Budget vs. Actual) de ingresos y margen bruto entre efectos operativos exactos y tipo de cambio (FX), integrando el capital de trabajo bajo los 3 estados contables US GAAP (DSO/DPO) con proyecciones por drivers y análisis probabilístico de liquidez.<br /><br />
+        <strong>Arquitectura y Stack:</strong> <code>Python 3.13</code> · <code>DuckDB</code> + <code>PyArrow/Parquet</code> (<code>FPAWarehouse</code> con 5 vistas/marts en SQL) · <code>NumPy</code> · <code>Pandas</code> · <code>SciPy</code> (descomposición de Cholesky PSD para shocks correlacionados entre 5 factores) · <code>Streamlit</code> · <code>Plotly</code> · <code>Ruff</code>.<br /><br />
+        <strong>Resultados Verificados</strong> <em>(modelo multirregional de 24 meses: US/USD, Brasil/BRL, México/MXN en Marketplace, Payments y Merchant Services)</em>:
         <ul>
-          <li><strong>Conciliación Exacta PVM + FX:</strong> Conecta <strong>$422.12M</strong> de Budget con <strong>$421.37M</strong> de Actual (<code>-$0.58M</code> Volumen, <code>+$2.57M</code> Mix, <code>-$0.72M</code> Precio/Take-Rate, <code>-$2.03M</code> FX) sin residuo sin explicar (<code>error máx. 1.19e-7 &lt; 1e-6</code>).</li>
-          <li><strong>Roll-Forward de Caja US GAAP en 3 Estados:</strong> Garantiza identidades contables mensuales y trimestrales en 24M Actuals (<strong>$121.10M</strong> EBITDA, <strong>$74.13M</strong> FCF, <strong>$224.13M</strong> caja final) y escenarios a 18M Base/Upside/Downside (<strong>$225.09M</strong> a <strong>$328.72M</strong> de caja final).</li>
-          <li><strong>Monte Carlo Correlacionado (5,000 Trayectorias) y Tornado:</strong> La simulación vectorizada con Cholesky arroja bandas de caja final a 18M de <strong>P10 $262.21M / P50 $284.62M / P90 $310.30M</strong> (<code>0.0%</code> probabilidad de caja negativa); los principales drivers Tornado sobre FCF son Take Rate (spread de <strong>$22.89M</strong>), Shock FX (<strong>$19.07M</strong>) y Churn (<strong>$17.59M</strong>).</li>
+          <li><strong>Conciliación Exacta PVM + FX:</strong> Conecta <strong>$422.12M</strong> de Budget con <strong>$421.37M</strong> de Actual (<code>-$0.58M</code> Volumen, <code>+$2.57M</code> Mix, <code>-$0.72M</code> Precio/Take-Rate, <code>-$2.03M</code> FX) con residuo cero (<code>error máx. 1.19e-7 &lt; 1e-6</code>).</li>
+          <li><strong>Roll-Forward de Caja US GAAP en 3 Estados:</strong> Respeta las identidades contables mensuales y trimestrales en 24M Actuals (<strong>$121.10M</strong> de EBITDA, <strong>$74.13M</strong> de FCF, <strong>$224.13M</strong> de caja final) y en los escenarios a 18M Base/Upside/Downside (de <strong>$225.09M</strong> a <strong>$328.72M</strong> de caja final).</li>
+          <li><strong>Monte Carlo Correlacionado (5,000 Simulaciones) y Tornado:</strong> La simulación vectorizada con Cholesky arroja bandas de caja final a 18M de <strong>P10 $262.21M / P50 $284.62M / P90 $310.30M</strong> (<code>0.0%</code> de probabilidad de caja negativa); los principales drivers Tornado sobre FCF son Take Rate (spread de <strong>$22.89M</strong>), Shock FX (<strong>$19.07M</strong>) y Churn (<strong>$17.59M</strong>).</li>
         </ul>
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine"><img src="https://img.shields.io/badge/Ver%20Repositorio-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="Ver Repositorio" /></a>
-        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine/blob/main/src/fpa_engine/variance.py"><img src="https://img.shields.io/badge/Bridge%20PVM%2BFX-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Bridge de Varianza" /></a>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine/blob/main/src/fpa_engine/variance.py"><img src="https://img.shields.io/badge/Bridge%20PVM%2BFX-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Bridge de Desvíos" /></a>
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine/blob/main/src/fpa_engine/monte_carlo.py"><img src="https://img.shields.io/badge/Monte%20Carlo%20Cholesky-0D1117?style=flat-square&logo=scipy&logoColor=E2211C" alt="Monte Carlo" /></a>
       </td>
     </tr>
@@ -130,28 +130,28 @@ Stack unificado: pipeline en DuckDB, Python y BI
   <tbody>
     <tr>
       <td valign="top">
-        <strong>Problema:</strong> Conectar historiales crudos de cuotas de consumo y scoring de probabilidad de default con unit economics ajustados por supervivencia, saltos de roll-rate en cobranzas y políticas de pricing con APR de breakeven.<br /><br />
-        <strong>Arquitectura y Stack:</strong> Warehouse en <code>DuckDB</code> + <code>SQL</code> en 4 etapas (25M+ filas crudas -> <strong>9.59M</strong> snapshots prestatario-MOB en <strong>896,019</strong> préstamos), scorecard monotónico WoE/IV en <code>scikit-learn</code> (<code>IV &gt;= 0.02</code>, <code>VIF &lt;= 5.0</code>) y simulador de pricing en <code>Streamlit</code> + <code>Plotly</code>.<br /><br />
-        <strong>Resultados Verificados</strong> <em>(Home Credit, 278,220 solicitudes / 55,644 holdout)</em>:
+        <strong>Problema:</strong> Conectar registros históricos de cuotas de préstamos de consumo y scoring de probabilidad de default (PD) con métricas de Unit Economics ajustadas por supervivencia, roll-rates de mora en cobranzas y políticas de pricing basadas en APR de breakeven.<br /><br />
+        <strong>Arquitectura y Stack:</strong> Warehouse en <code>DuckDB</code> + <code>SQL</code> en 4 etapas (25M+ filas crudas -&gt; <strong>9.59M</strong> snapshots por cliente-MOB en <strong>896,019</strong> préstamos), scorecard monotónico WoE/IV en <code>scikit-learn</code> (<code>IV &gt;= 0.02</code>, <code>VIF &lt;= 5.0</code>) y simulador de pricing en <code>Streamlit</code> + <code>Plotly</code>.<br /><br />
+        <strong>Resultados Verificados</strong> <em>(Home Credit, 278,220 solicitudes / 55,644 observaciones de holdout)</em>:
         <ul>
-          <li>Calibración en holdout: <strong>Brier 0.0707</strong>, pendiente <strong>1.0314</strong>; el default observado escala monotónicamente de <strong>1.64%</strong> (D1) a <strong>26.16%</strong> (D10).</li>
-          <li>La pérdida esperada crece <strong>&gt;11x</strong> entre deciles, elevando la APR de breakeven de <strong>11.7%</strong> (D1) a <strong>25.7%</strong> (D10) bajo supuestos acotados de 50% EAD / 85% LGD.</li>
-          <li>Las matrices de Markov ajustadas por attrition exponen un marcado <strong>cliff de cobranzas a los 30 días</strong> cuando las cuentas pasan a <code>DPD 31-60</code>.</li>
+          <li>Calibración en holdout: <strong>Brier 0.0707</strong>, pendiente <strong>1.0314</strong>; la tasa de default observada escala de forma monotónica del <strong>1.64%</strong> (D1) al <strong>26.16%</strong> (D10).</li>
+          <li>La pérdida esperada crece <strong>&gt;11x</strong> entre deciles, elevando la APR de breakeven del <strong>11.7%</strong> (D1) al <strong>25.7%</strong> (D10), bajo supuestos acotados de 50% EAD / 85% LGD.</li>
+          <li>Las matrices de Markov ajustadas por attrition exponen un <strong>quiebre abrupto en el recupero de cobranzas a los 30 días</strong>, apenas las cuentas caen en <code>DPD 31-60</code>.</li>
         </ul>
         <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine"><img src="https://img.shields.io/badge/Ver%20Repositorio-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="Repo" /></a>
         <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine/tree/master/sql"><img src="https://img.shields.io/badge/SQL%20Warehouse%20Marts-161B22?style=flat-square&logo=duckdb&logoColor=FFFFFF" alt="SQL Marts" /></a>
       </td>
       <td valign="top">
-        <strong>Problema:</strong> Diagnosticar concentración de ingresos de sellers en e-commerce, recurrencia de actividad y demoras de acreditación por medio de pago para dimensionar productos de embedded fintech (adelanto de cobros y líneas de capital de trabajo).<br /><br />
-        <strong>Arquitectura y Stack:</strong> <code>Python</code> (<code>Pandas</code>), <code>DuckDB</code> + queries analíticas en <code>SQL</code> (window functions, cohortes y Pareto generando 6 marts), reporte en <code>Power BI</code> de 3 páginas en esquema estrella (<code>.pbix</code> + <code>.pdf</code>) y <strong>dashboard en vivo en Tableau Public</strong>.<br /><br />
+        <strong>Problema:</strong> Diagnosticar la concentración de ingresos de sellers de e-commerce, la recurrencia de su actividad y los plazos de acreditación por medio de pago para dimensionar productos de embedded fintech (adelanto de cobros y líneas de capital de trabajo).<br /><br />
+        <strong>Arquitectura y Stack:</strong> <code>Python</code> (<code>Pandas</code>), <code>DuckDB</code> + queries analíticas en <code>SQL</code> (window functions, cohortes y análisis de Pareto que generan 6 marts), reporte en <code>Power BI</code> de 3 páginas con modelo estrella (<code>.pbix</code> + <code>.pdf</code>) y <strong>dashboard interactivo en Tableau Public</strong>.<br /><br />
         <strong>Resultados Verificados</strong> <em>(Olist Brazilian E-Commerce Dataset)</em>:
         <ul>
-          <li><strong>Concentración de Pareto:</strong> El top <strong>17.95%</strong> de sellers (533) genera el <strong>80%</strong> del GMV (top 20% = <strong>82.29%</strong>); fuerte asimetría (GMV promedio <strong>R$4,451</strong> vs. mediana <strong>R$846</strong>).</li>
-          <li><strong>Perfil de Recurrencia:</strong> Los sellers promedian <strong>5.41 meses activos</strong>, definiendo filtros de scoring para separar picos estacionales de comercios consistentes.</li>
-          <li><strong>Mix de Medios de Pago:</strong> <strong>78.46% Tarjeta de Crédito</strong> vs. <strong>17.96% Boleto</strong> cuantifica la demanda direccionable para adelanto automático de cobros.</li>
+          <li><strong>Concentración de Pareto:</strong> El <strong>17.95%</strong> de los sellers (533) genera el <strong>80%</strong> del GMV (el top 20% concentra el <strong>82.29%</strong>), con una fuerte asimetría entre el GMV promedio (<strong>R$4,451</strong>) y la mediana (<strong>R$846</strong>).</li>
+          <li><strong>Perfil de Recurrencia:</strong> Los sellers promedian <strong>5.41 meses activos</strong>, lo que permite definir filtros de scoring para separar picos estacionales de comercios con actividad sostenida.</li>
+          <li><strong>Mix de Medios de Pago:</strong> <strong>78.46% Tarjeta de Crédito</strong> vs. <strong>17.96% Boleto</strong>, cuantificando la demanda potencial para adelanto automático de cobros.</li>
         </ul>
         <a href="https://github.com/TotoPalacios/seller-financial-insights"><img src="https://img.shields.io/badge/Ver%20Repositorio-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="Repo" /></a>
-        <a href="https://public.tableau.com/app/profile/octavio.palacios/viz/SellerFinancialInsights/ExecutiveOverview"><img src="https://img.shields.io/badge/Dashboard%20Tableau%20en%20Vivo-0D1117?style=flat-square&logo=tableau&logoColor=E2211C" alt="Tableau en Vivo" /></a>
+        <a href="https://public.tableau.com/app/profile/octavio.palacios/viz/SellerFinancialInsights/ExecutiveOverview"><img src="https://img.shields.io/badge/Dashboard%20Tableau%20Interactivo-0D1117?style=flat-square&logo=tableau&logoColor=E2211C" alt="Tableau" /></a>
       </td>
     </tr>
   </tbody>
@@ -175,12 +175,12 @@ Stack unificado: pipeline en DuckDB, Python y BI
   <tbody>
     <tr>
       <td>
-        <strong>Problema:</strong> Detectar anomalías de comportamiento y precisión de jugadas en partidas Blitz y Rapid de Lichess sin filtración de identidades entre folds ni falsos positivos sobre jugadores fuertes en posiciones forzadas o apuros de tiempo.<br /><br />
-        <strong>Arquitectura y Stack:</strong> <code>Python 3.13</code> · <code>Stockfish</code> en paralelo vía <code>ProcessPoolExecutor</code> (<code>MultiPV=2</code>, 40k nodos, caché incremental de PGN) · <code>DuckDB</code> + <code>PyArrow/Parquet</code> · <code>scikit-learn</code> (<code>HistGradientBoosting</code> y <code>LogisticRegression</code> calibrados con Platt bajo <code>StratifiedGroupKFold</code>) · dashboard HTML offline en <code>Plotly</code> (ofuscación SHA-256) · inspector de escritorio multiplataforma en <code>Tkinter</code>.<br /><br />
+        <strong>Problema:</strong> Detectar anomalías de comportamiento y precisión de jugadas en partidas Blitz y Rapid de Lichess sin data leakage de jugadores entre folds ni falsos positivos sobre jugadores de alto rating en jugadas forzadas o apuros de tiempo.<br /><br />
+        <strong>Arquitectura y Stack:</strong> <code>Python 3.13</code> · <code>Stockfish</code> en paralelo vía <code>ProcessPoolExecutor</code> (<code>MultiPV=2</code>, 40k nodos, caché incremental de PGN) · <code>DuckDB</code> + <code>PyArrow/Parquet</code> · <code>scikit-learn</code> (<code>HistGradientBoosting</code> y <code>LogisticRegression</code> calibrados con Platt bajo <code>StratifiedGroupKFold</code>) · dashboard HTML offline en <code>Plotly</code> (enmascaramiento de PII con SHA-256) · inspector de escritorio multiplataforma en <code>Tkinter</code>.<br /><br />
         <strong>Resultados Verificados</strong> <em>(3,000 partidas baseline out-of-sample en 6 franjas de Elo; 253 perfiles scoreados / 168 etiquetados)</em>:
         <ul>
-          <li><strong>Mejora con ML Calibrado:</strong> Eleva la discriminación out-of-fold libre de fuga desde <strong>0.6436</strong> de ROC-AUC heurístico hasta <strong>0.8827 OOF ROC-AUC</strong> (<strong>0.7957 OOF PR-AUC</strong>, <strong>0.1363 Brier</strong>), manteniendo <strong>0.0% de FPR en control para <code>HIGH_RISK</code></strong> (0/118).</li>
-          <li><strong>Telemetría Robusta y Self-Baselines:</strong> Filtra teoría de apertura (<code>ply &lt;= 16</code>), posiciones definidas, jugadas forzadas y apuros de reloj (<code>&lt; 30s</code>), combinando Z-scores transversales ajustados por estadísticos de orden con baselines históricos personales (Mediana/MAD).</li>
+          <li><strong>Mejora con ML Calibrado:</strong> Eleva la discriminación out-of-fold sin leakage de <strong>0.6436</strong> (ROC-AUC heurístico) a <strong>0.8827 OOF ROC-AUC</strong> (<strong>0.7957 OOF PR-AUC</strong>, <strong>0.1363 Brier</strong>), manteniendo <strong>0.0% de FPR en el grupo de control para <code>HIGH_RISK</code></strong> (0/118).</li>
+          <li><strong>Telemetría Robusta y Self-Baselines:</strong> Filtra teoría de apertura (<code>ply &lt;= 16</code>), posiciones ya definidas, jugadas forzadas y apuros de reloj (<code>&lt; 30s</code>), combinando Z-scores transversales ajustados por estadísticos de orden con baselines históricos propios (Mediana/MAD).</li>
         </ul>
         <a href="https://github.com/TotoPalacios/chess-fraud-detection"><img src="https://img.shields.io/badge/Ver%20Repositorio-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="Ver Repositorio" /></a>
         <a href="https://github.com/TotoPalacios/chess-fraud-detection/blob/main/METHODOLOGY.md"><img src="https://img.shields.io/badge/Metodolog%C3%ADa%20Matem%C3%A1tica-161B22?style=flat-square&logoColor=FFFFFF" alt="Metodología" /></a>
@@ -239,6 +239,6 @@ Stack unificado: pipeline en DuckDB, Python y BI
 
 [![Todos los Repositorios](https://img.shields.io/badge/Explor%C3%A1%20los%20Repos-TotoPalacios-E2211C?style=for-the-badge&logo=github&logoColor=FFFFFF&labelColor=0D1117)](https://github.com/TotoPalacios?tab=repositories)
 [![Tableau Public](https://img.shields.io/badge/Tableau%20Public-Dashboards%20en%20Vivo-161B22?style=for-the-badge&logo=tableau&logoColor=E2211C&labelColor=000000)](https://public.tableau.com/app/profile/octavio.palacios)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Conectar-0D1117?style=for-the-badge&logo=linkedin&logoColor=FFFFFF&labelColor=161B22)](https://www.linkedin.com/in/palaciosoctavio/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0D1117?style=for-the-badge&logo=linkedin&logoColor=FFFFFF&labelColor=161B22)](https://www.linkedin.com/in/palaciosoctavio/)
 
 </div>
