@@ -40,7 +40,7 @@ Unified stack: DuckDB, Python &amp; BI pipeline
     <tr>
       <th align="left" width="100%">
         <a href="https://github.com/TotoPalacios/cecl-macro-stress-engine">01 · CECL &amp; IFRS 9 Macroeconomic Stress Testing Engine</a>
-        &nbsp;
+        <br /><br />
         <img src="https://img.shields.io/badge/FLAGSHIP-E2211C?style=flat-square&logoColor=FFFFFF" alt="Flagship" />
         <img src="https://img.shields.io/badge/Credit%20Risk%20%26%20Capital-161B22?style=flat-square&logoColor=FFFFFF" alt="Credit Risk" />
         <img src="https://img.shields.io/badge/pytest-28%20passing-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="28 pytest" />
@@ -76,7 +76,7 @@ Unified stack: DuckDB, Python &amp; BI pipeline
     <tr>
       <th align="left" width="100%">
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine">02 · FP&amp;A PVM+FX Variance Bridge &amp; Stochastic Cash Flow Engine</a>
-        &nbsp;
+        <br /><br />
         <img src="https://img.shields.io/badge/CORPORATE%20FP%26A-E2211C?style=flat-square&logoColor=FFFFFF" alt="Corporate FP&A" />
         <img src="https://img.shields.io/badge/Treasury%20%26%20Monte%20Carlo-161B22?style=flat-square&logoColor=FFFFFF" alt="Monte Carlo" />
         <img src="https://img.shields.io/badge/pytest-18%20passing-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="18 pytest" />
@@ -110,14 +110,14 @@ Unified stack: DuckDB, Python &amp; BI pipeline
     <tr>
       <th align="left" width="50%">
         <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine">03 · Credit Vintage Risk &amp; Unit Economics</a>
-        <br />
+        <br /><br />
         <img src="https://img.shields.io/badge/Credit%20Scoring-E2211C?style=flat-square&logoColor=FFFFFF" alt="Credit Scoring" />
         <img src="https://img.shields.io/badge/DuckDB%20%2B%20SQL-161B22?style=flat-square&logoColor=FFFFFF" alt="DuckDB" />
         <img src="https://img.shields.io/badge/pytest-6%20invariants-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="6 tests" />
       </th>
       <th align="left" width="50%">
         <a href="https://github.com/TotoPalacios/seller-financial-insights">04 · Seller Financial Insights (Olist)</a>
-        <br />
+        <br /><br />
         <img src="https://img.shields.io/badge/Commercial%20BI-E2211C?style=flat-square&logoColor=FFFFFF" alt="Commercial BI" />
         <img src="https://img.shields.io/badge/Power%20BI%20%2B%20Tableau-161B22?style=flat-square&logoColor=FFFFFF" alt="Power BI and Tableau" />
         <img src="https://img.shields.io/badge/Live%20Viz-Tableau%20Public-000000?style=flat-square&logo=tableau&logoColor=E2211C" alt="Tableau Live" />
@@ -161,7 +161,7 @@ Unified stack: DuckDB, Python &amp; BI pipeline
     <tr>
       <th align="left" width="100%">
         <a href="https://github.com/TotoPalacios/chess-fraud-detection">05 · Chess Fair-Play Anomaly Detection &amp; Calibrated ML Pipeline</a>
-        &nbsp;
+        <br /><br />
         <img src="https://img.shields.io/badge/ANOMALY%20ML-161B22?style=flat-square&logoColor=FFFFFF" alt="Anomaly ML" />
         <img src="https://img.shields.io/badge/Parallel%20Stockfish-0D1117?style=flat-square&logoColor=FFFFFF" alt="Stockfish" />
         <img src="https://img.shields.io/badge/pytest-42%20passing-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="42 pytest" />
