@@ -1,6 +1,6 @@
-<h1 align="center">Octavio Palacios</h1>
-
 <img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - CARP Visual Banner" />
+
+<h1 align="center">Octavio Palacios</h1>
 
 **Quantitative Risk Engines · Corporate FP&A Models · Analytical Warehouses · Executive BI**
 
