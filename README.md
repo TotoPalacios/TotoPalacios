@@ -75,7 +75,7 @@ Unified stack: DuckDB, Python &amp; BI pipeline
   <thead>
     <tr>
       <th align="left" width="100%">
-        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine">02 · FP&amp;A PVM+FX Variance Bridge &amp; Stochastic Cash Flow Engine - 🚧 WIP 🚧 </a>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow">02 · FP&amp;A PVM+FX Variance Bridge &amp; Stochastic Cash Flow Engine - 🚧 WIP 🚧 </a>
         <br /><br />
         <img src="https://img.shields.io/badge/CORPORATE%20FP%26A-E2211C?style=flat-square&logoColor=FFFFFF" alt="Corporate FP&A" />
         <img src="https://img.shields.io/badge/Treasury%20%26%20Monte%20Carlo-161B22?style=flat-square&logoColor=FFFFFF" alt="Monte Carlo" />
@@ -95,9 +95,9 @@ Unified stack: DuckDB, Python &amp; BI pipeline
           <li><strong>US GAAP 3-Statement Cash Roll-Forward:</strong> Enforces monthly &amp; quarterly accounting identities across 24M Actuals (<strong>$121.10M</strong> EBITDA, <strong>$74.13M</strong> FCF, <strong>$224.13M</strong> ending cash) and 18M Base/Upside/Downside scenarios (<strong>$225.09M</strong> to <strong>$328.72M</strong> ending cash).</li>
           <li><strong>5,000-Path Correlated Monte Carlo &amp; Tornado:</strong> Vectorized Cholesky simulation yields 18M ending-cash bands of <strong>P10 $262.21M / P50 $284.62M / P90 $310.30M</strong> (<code>0.0%</code> negative-cash probability); top FCF Tornado levers are Take Rate (<strong>$22.89M</strong> spread), FX Shock (<strong>$19.07M</strong>), and Churn (<strong>$17.59M</strong>).</li>
         </ul>
-        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine"><img src="https://img.shields.io/badge/View%20Repository-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="View Repository" /></a>
-        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine/blob/main/src/fpa_engine/variance.py"><img src="https://img.shields.io/badge/PVM%2BFX%20Bridge-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Variance Bridge" /></a>
-        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow-engine/blob/main/src/fpa_engine/monte_carlo.py"><img src="https://img.shields.io/badge/Cholesky%20Monte%20Carlo-0D1117?style=flat-square&logo=scipy&logoColor=E2211C" alt="Monte Carlo" /></a>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow"><img src="https://img.shields.io/badge/View%20Repository-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="View Repository" /></a>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow/blob/main/src/fpa_engine/variance.py"><img src="https://img.shields.io/badge/PVM%2BFX%20Bridge-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Variance Bridge" /></a>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow/blob/main/src/fpa_engine/monte_carlo.py"><img src="https://img.shields.io/badge/Cholesky%20Monte%20Carlo-0D1117?style=flat-square&logo=scipy&logoColor=E2211C" alt="Monte Carlo" /></a>
       </td>
     </tr>
   </tbody>
