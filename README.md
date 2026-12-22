@@ -1,3 +1,7 @@
+<p align="center">
+  <strong>English</strong> · <a href="https://github.com/TotoPalacios/TotoPalacios/blob/main/README.es.md">Español</a>
+</p>
+
 <img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - CARP Visual Banner" />
 
 <h1 align="center">Octavio Palacios</h1>
