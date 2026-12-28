@@ -2,7 +2,7 @@
   <a href="https://github.com/TotoPalacios/TotoPalacios/blob/main/README.md">English</a> · <strong>Español</strong>
 </p>
 
-<img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - CARP Visual Banner" />
+<img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - Visual Banner" />
 
 <h1 align="center">Octavio Palacios</h1>
 
@@ -18,11 +18,11 @@ Desarrollo motores de modelado financiero reproducibles y validados con tests, w
 
 <br />
 
-<img src="./assets/carp-divider.svg" width="100%" alt="" />
+<img src="./assets/section-divider.svg" width="100%" alt="" />
 
 ## 01 · Mapa de Proyectos
 
-<img src="./assets/map-carp.svg" width="100%" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
+<img src="./assets/project-map.svg" width="100%" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
 
 <sub>
 <img src="./assets/swatch-red.svg" width="11" height="11" alt="Red swatch" /> <strong>Rojo</strong> (<code>#E2211C</code>): Credit Risk &amp; FP&amp;A<br />
@@ -33,7 +33,7 @@ Stack unificado: DuckDB, Python y pipeline de BI
 
 <br />
 
-<img src="./assets/carp-divider.svg" width="100%" alt="" />
+<img src="./assets/section-divider.svg" width="100%" alt="" />
 
 ## 02 · Proyectos en Detalle
 
@@ -192,7 +192,7 @@ Stack unificado: DuckDB, Python y pipeline de BI
 
 <br />
 
-<img src="./assets/carp-divider.svg" width="100%" alt="" />
+<img src="./assets/section-divider.svg" width="100%" alt="" />
 
 ## 03 · Stack Principal y Herramientas de Ingeniería
 

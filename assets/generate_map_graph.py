@@ -60,7 +60,7 @@ def quadratic_control_point(x1: float, y1: float, x2: float, y2: float, offset: 
 
 
 def render_svg(config: dict[str, Any], theme_name: str | None = None) -> str:
-    chosen_theme = theme_name or config.get("theme", "carp")
+    chosen_theme = theme_name or config.get("theme", "default")
     t = config["themes"][chosen_theme]
     canvas = config.get("canvas", {})
     width, height = int(canvas.get("width", 960)), int(canvas.get("height", 600))
