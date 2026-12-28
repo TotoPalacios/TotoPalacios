@@ -2,7 +2,7 @@
   <strong>English</strong> · <a href="https://github.com/TotoPalacios/TotoPalacios/blob/main/README.es.md">Español</a>
 </p>
 
-<img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - CARP Visual Banner" />
+<img src="./assets/custom-banner.svg" width="100%" alt="Octavio Palacios - Visual Banner" />
 
 <h1 align="center">Octavio Palacios</h1>
 
@@ -18,11 +18,11 @@ I build reproducible, test-verified financial modeling engines, SQL/DuckDB analy
 
 <br />
 
-<img src="./assets/carp-divider.svg" width="100%" alt="" />
+<img src="./assets/section-divider.svg" width="100%" alt="" />
 
 ## 01 · Project Map
 
-<img src="./assets/map-carp.svg" width="100%" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
+<img src="./assets/project-map.svg" width="100%" alt="Octavio Palacios Project Map - Connected Analytical Ecosystem" />
 
 <sub>
 <img src="./assets/swatch-red.svg" width="11" height="11" alt="Red swatch" /> <strong>Red</strong> (<code>#E2211C</code>): Credit Risk &amp; FP&amp;A<br />
@@ -33,7 +33,7 @@ Unified stack: DuckDB, Python &amp; BI pipeline
 
 <br />
 
-<img src="./assets/carp-divider.svg" width="100%" alt="" />
+<img src="./assets/section-divider.svg" width="100%" alt="" />
 
 ## 02 · Projects Up Close
 
@@ -192,7 +192,7 @@ Unified stack: DuckDB, Python &amp; BI pipeline
 
 <br />
 
-<img src="./assets/carp-divider.svg" width="100%" alt="" />
+<img src="./assets/section-divider.svg" width="100%" alt="" />
 
 ## 03 · Core Stack & Engineering Toolkit
 

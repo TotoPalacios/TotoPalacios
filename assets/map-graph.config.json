@@ -1,7 +1,7 @@
 {
-  "theme": "carp",
+  "theme": "default",
   "themes": {
-    "carp": {
+    "default": {
       "background": "#0D1117",
       "border": "#161B22",
       "accent": "#E2211C",
