@@ -79,11 +79,11 @@ Unified stack: DuckDB, Python &amp; BI pipeline
   <thead>
     <tr>
       <th align="left" width="100%">
-        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow">02 · FP&amp;A PVM+FX Variance Bridge &amp; Stochastic Cash Flow Engine - 🚧 WIP 🚧 </a>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow">02 · FP&amp;A PVM+FX Variance Bridge &amp; Stochastic Cash Flow Engine</a>
         <br /><br />
         <img src="https://img.shields.io/badge/CORPORATE%20FP%26A-E2211C?style=flat-square&logoColor=FFFFFF" alt="Corporate FP&A" />
         <img src="https://img.shields.io/badge/Treasury%20%26%20Monte%20Carlo-161B22?style=flat-square&logoColor=FFFFFF" alt="Monte Carlo" />
-        <img src="https://img.shields.io/badge/pytest-18%20passing-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="18 pytest" />
+        <img src="https://img.shields.io/badge/pytest-40%20passing-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="40 pytest" />
         <img src="https://img.shields.io/badge/Recon%20Tolerance-%3C1e--6-000000?style=flat-square&logoColor=FFFFFF" alt="Reconciliation" />
       </th>
     </tr>
@@ -92,13 +92,15 @@ Unified stack: DuckDB, Python &amp; BI pipeline
     <tr>
       <td>
         <strong>Problem:</strong> Decompose multi-currency Budget vs. Actual revenue and gross profit into exact operational vs. FX effects while linking US GAAP 3-statement working capital (DSO/DPO) to driver-based forecasts and probabilistic liquidity risk.<br /><br />
-        <strong>Architecture &amp; Stack:</strong> <code>Python 3.13</code> · <code>DuckDB</code> + <code>PyArrow/Parquet</code> (<code>FPAWarehouse</code> with 5 SQL views/marts) · <code>NumPy</code> · <code>Pandas</code> · <code>SciPy</code> (PSD Cholesky decomposition for 5-factor correlated shocks) · <code>Streamlit</code> · <code>Plotly</code> · <code>ruff</code>.<br /><br />
-        <strong>Verified Outputs</strong> <em>(24-month multi-region model: US/USD, Brazil/BRL, Mexico/MXN across Marketplace, Payments &amp; Merchant Services)</em>:
+        <strong>Architecture &amp; Stack:</strong> <code>Python 3.13</code> · <code>DuckDB</code> + <code>PyArrow/Parquet</code> (<code>FPAWarehouse</code> with 5 SQL views/marts) · <code>NumPy</code> · <code>Pandas</code> · <code>SciPy</code> (PSD Cholesky decomposition for 5-factor correlated shocks) · <code>FastAPI</code> (bounded LRU cache + GZip) · <code>React 19</code> + <code>Vite</code> + <code>Tailwind</code> + <code>Recharts</code> + <code>D3-Geo</code> (3D Americas globe &amp; 5-tab obsidian cockpit) · <code>Docker</code> / <code>Render</code> · <code>Streamlit</code> · <code>Plotly</code> · <code>ruff</code>.<br /><br />
+        <strong>Verified Outputs</strong> <em>(24-month multi-region model: US/USD, Argentina/ARS, Brazil/BRL, Mexico/MXN across Marketplace, Payments &amp; Merchant Services)</em>:
         <ul>
-          <li><strong>Exact PVM + FX Reconciliation:</strong> Bridges <strong>$422.12M</strong> Budget to <strong>$421.37M</strong> Actual (<code>-$0.58M</code> Volume, <code>+$2.57M</code> Mix, <code>-$0.72M</code> Price/Take-Rate, <code>-$2.03M</code> FX) with zero unexplained residual (<code>max error 1.19e-7 &lt; 1e-6</code>).</li>
-          <li><strong>US GAAP 3-Statement Cash Roll-Forward:</strong> Enforces monthly &amp; quarterly accounting identities across 24M Actuals (<strong>$121.10M</strong> EBITDA, <strong>$74.13M</strong> FCF, <strong>$224.13M</strong> ending cash) and 18M Base/Upside/Downside scenarios (<strong>$225.09M</strong> to <strong>$328.72M</strong> ending cash).</li>
-          <li><strong>5,000-Path Correlated Monte Carlo &amp; Tornado:</strong> Vectorized Cholesky simulation yields 18M ending-cash bands of <strong>P10 $262.21M / P50 $284.62M / P90 $310.30M</strong> (<code>0.0%</code> negative-cash probability); top FCF Tornado levers are Take Rate (<strong>$22.89M</strong> spread), FX Shock (<strong>$19.07M</strong>), and Churn (<strong>$17.59M</strong>).</li>
+          <li><strong>Exact PVM + FX Reconciliation:</strong> Bridges <strong>$474.46M</strong> Budget to <strong>$471.22M</strong> Actual (<code>-$0.03M</code> Volume, <code>+$1.81M</code> Mix, <code>+$0.48M</code> Price/Take-Rate, <code>-$5.51M</code> FX) with zero unexplained residual (<code>max error 9.31e-10 &lt; 1e-6</code>).</li>
+          <li><strong>US GAAP 3-Statement Cash Roll-Forward:</strong> Enforces monthly &amp; quarterly accounting identities (<code>max error 2.98e-08 &lt; 1e-6</code>) across 24M Actuals (<strong>$134.18M</strong> EBITDA, <strong>$82.71M</strong> FCF, <strong>$232.71M</strong> ending cash) and 18M Base/Upside/Downside scenarios (<strong>$226.40M</strong> to <strong>$342.47M</strong> ending cash).</li>
+          <li><strong>5,000-Path Correlated Monte Carlo &amp; Tornado:</strong> Vectorized Cholesky simulation yields 18M ending-cash bands of <strong>P10 $268.63M / P50 $293.75M / P90 $322.19M</strong> (<code>0.0%</code> negative-cash probability); top FCF Tornado levers are Take Rate (<strong>$24.92M</strong> spread), FX Rate Shock (<strong>$23.88M</strong>), and Monthly Churn (<strong>$19.20M</strong>).</li>
         </ul>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow"><img src="https://raw.githubusercontent.com/TotoPalacios/fpa-variance-cashflow/main/docs/screenshots/executive_cockpit.png" alt="FP&amp;A Variance Bridge &amp; Cash Flow Cockpit" width="100%" /></a>
+        <br /><br />
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow"><img src="https://img.shields.io/badge/View%20Repository-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="View Repository" /></a>
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow/blob/main/src/fpa_engine/variance.py"><img src="https://img.shields.io/badge/PVM%2BFX%20Bridge-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Variance Bridge" /></a>
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow/blob/main/src/fpa_engine/monte_carlo.py"><img src="https://img.shields.io/badge/Cholesky%20Monte%20Carlo-0D1117?style=flat-square&logo=scipy&logoColor=E2211C" alt="Monte Carlo" /></a>
@@ -226,7 +228,7 @@ Unified stack: DuckDB, Python &amp; BI pipeline
       </td>
       <td width="25%" valign="top">
         <strong>Testing &amp; Production</strong><br /><br />
-        <img src="https://img.shields.io/badge/pytest%20(101%20tests)-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="pytest" />
+        <img src="https://img.shields.io/badge/pytest%20(123%20tests)-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="pytest" />
         <img src="https://img.shields.io/badge/FastAPI-161B22?style=flat-square&logo=fastapi&logoColor=FFFFFF" alt="FastAPI" />
         <img src="https://img.shields.io/badge/Docker-0D1117?style=flat-square&logo=docker&logoColor=E2211C" alt="Docker" />
         <img src="https://img.shields.io/badge/Ruff-161B22?style=flat-square&logo=ruff&logoColor=FFFFFF" alt="Ruff" />

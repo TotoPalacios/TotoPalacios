@@ -79,11 +79,11 @@ Stack unificado: DuckDB, Python y pipeline de BI
   <thead>
     <tr>
       <th align="left" width="100%">
-        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow">02 · Puente de Variación FP&amp;A PVM+FX y Motor Estocástico de Flujo de Caja - 🚧 WIP 🚧 </a>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow">02 · Puente de Variación FP&amp;A PVM+FX y Motor Estocástico de Flujo de Caja</a>
         <br /><br />
         <img src="https://img.shields.io/badge/CORPORATE%20FP%26A-E2211C?style=flat-square&logoColor=FFFFFF" alt="Corporate FP&A" />
         <img src="https://img.shields.io/badge/Treasury%20%26%20Monte%20Carlo-161B22?style=flat-square&logoColor=FFFFFF" alt="Monte Carlo" />
-        <img src="https://img.shields.io/badge/pytest-18%20passing-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="18 pytest" />
+        <img src="https://img.shields.io/badge/pytest-40%20passing-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="40 pytest" />
         <img src="https://img.shields.io/badge/Recon%20Tolerance-%3C1e--6-000000?style=flat-square&logoColor=FFFFFF" alt="Reconciliation" />
       </th>
     </tr>
@@ -92,13 +92,15 @@ Stack unificado: DuckDB, Python y pipeline de BI
     <tr>
       <td>
         <strong>Problema:</strong> Descomponer los ingresos y la ganancia bruta multimoneda (Budget vs. Actual) en efectos operativos y cambiarios (FX) exactos, vinculando el capital de trabajo de los 3 estados contables bajo US GAAP (DSO/DPO) con proyecciones basadas en drivers y riesgo probabilístico de liquidez.<br /><br />
-        <strong>Arquitectura y Stack:</strong> <code>Python 3.13</code> · <code>DuckDB</code> + <code>PyArrow/Parquet</code> (<code>FPAWarehouse</code> con 5 vistas/marts SQL) · <code>NumPy</code> · <code>Pandas</code> · <code>SciPy</code> (descomposición de Cholesky PSD para shocks correlacionados de 5 factores) · <code>Streamlit</code> · <code>Plotly</code> · <code>ruff</code>.<br /><br />
-        <strong>Resultados verificados</strong> <em>(modelo multirregional de 24 meses: EE. UU./USD, Brasil/BRL, México/MXN en Marketplace, Pagos y Servicios para Comercios)</em>:
+        <strong>Arquitectura y Stack:</strong> <code>Python 3.13</code> · <code>DuckDB</code> + <code>PyArrow/Parquet</code> (<code>FPAWarehouse</code> con 5 vistas/marts SQL) · <code>NumPy</code> · <code>Pandas</code> · <code>SciPy</code> (descomposición de Cholesky PSD para shocks correlacionados de 5 factores) · <code>FastAPI</code> (caché LRU acotado + GZip) · <code>React 19</code> + <code>Vite</code> + <code>Tailwind</code> + <code>Recharts</code> + <code>D3-Geo</code> (globo 3D de América y cockpit obsidian de 5 pestañas) · <code>Docker</code> / <code>Render</code> · <code>Streamlit</code> · <code>Plotly</code> · <code>ruff</code>.<br /><br />
+        <strong>Resultados verificados</strong> <em>(modelo multirregional de 24 meses: EE. UU./USD, Argentina/ARS, Brasil/BRL, México/MXN en Marketplace, Pagos y Servicios para Comercios)</em>:
         <ul>
-          <li><strong>Conciliación Exacta PVM + FX:</strong> Conecta <strong>$422.12M</strong> de Budget con <strong>$421.37M</strong> de Actual (<code>-$0.58M</code> Volumen, <code>+$2.57M</code> Mix, <code>-$0.72M</code> Precio/Take-Rate, <code>-$2.03M</code> FX) sin residuo sin explicar (<code>max error 1.19e-7 &lt; 1e-6</code>).</li>
-          <li><strong>Roll-Forward de Caja en 3 Estados Contables (US GAAP):</strong> Garantiza las identidades contables mensuales y trimestrales a lo largo de 24 meses de datos reales (<strong>$121.10M</strong> de EBITDA, <strong>$74.13M</strong> de FCF, <strong>$224.13M</strong> de caja final) y escenarios Base/Upside/Downside a 18 meses (de <strong>$225.09M</strong> a <strong>$328.72M</strong> de caja final).</li>
-          <li><strong>Simulación Monte Carlo Correlacionada (5,000 trayectorias) y Tornado:</strong> La simulación vectorizada con Cholesky arroja bandas de caja final a 18 meses de <strong>P10 $262.21M / P50 $284.62M / P90 $310.30M</strong> (<code>0.0%</code> de probabilidad de caja negativa); las principales palancas del Tornado sobre FCF son Take Rate (amplitud de <strong>$22.89M</strong>), Shock de FX (<strong>$19.07M</strong>) y Churn (<strong>$17.59M</strong>).</li>
+          <li><strong>Conciliación Exacta PVM + FX:</strong> Conecta <strong>$474.46M</strong> de Budget con <strong>$471.22M</strong> de Actual (<code>-$0.03M</code> Volumen, <code>+$1.81M</code> Mix, <code>+$0.48M</code> Precio/Take-Rate, <code>-$5.51M</code> FX) sin residuo sin explicar (<code>max error 9.31e-10 &lt; 1e-6</code>).</li>
+          <li><strong>Roll-Forward de Caja en 3 Estados Contables (US GAAP):</strong> Garantiza las identidades contables mensuales y trimestrales (<code>max error 2.98e-08 &lt; 1e-6</code>) a lo largo de 24 meses de datos reales (<strong>$134.18M</strong> de EBITDA, <strong>$82.71M</strong> de FCF, <strong>$232.71M</strong> de caja final) y escenarios Base/Upside/Downside a 18 meses (de <strong>$226.40M</strong> a <strong>$342.47M</strong> de caja final).</li>
+          <li><strong>Simulación Monte Carlo Correlacionada (5,000 trayectorias) y Tornado:</strong> La simulación vectorizada con Cholesky arroja bandas de caja final a 18 meses de <strong>P10 $268.63M / P50 $293.75M / P90 $322.19M</strong> (<code>0.0%</code> de probabilidad de caja negativa); las principales palancas del Tornado sobre FCF son Take Rate (amplitud de <strong>$24.92M</strong>), Shock de FX (<strong>$23.88M</strong>) y Churn Mensual (<strong>$19.20M</strong>).</li>
         </ul>
+        <a href="https://github.com/TotoPalacios/fpa-variance-cashflow"><img src="https://raw.githubusercontent.com/TotoPalacios/fpa-variance-cashflow/main/docs/screenshots/executive_cockpit.png" alt="FP&amp;A Variance Bridge &amp; Cash Flow Cockpit" width="100%" /></a>
+        <br /><br />
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow"><img src="https://img.shields.io/badge/View%20Repository-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="View Repository" /></a>
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow/blob/main/src/fpa_engine/variance.py"><img src="https://img.shields.io/badge/PVM%2BFX%20Bridge-161B22?style=flat-square&logo=python&logoColor=FFFFFF" alt="Variance Bridge" /></a>
         <a href="https://github.com/TotoPalacios/fpa-variance-cashflow/blob/main/src/fpa_engine/monte_carlo.py"><img src="https://img.shields.io/badge/Cholesky%20Monte%20Carlo-0D1117?style=flat-square&logo=scipy&logoColor=E2211C" alt="Monte Carlo" /></a>
@@ -226,7 +228,7 @@ Stack unificado: DuckDB, Python y pipeline de BI
       </td>
       <td width="25%" valign="top">
         <strong>Testing y Producción</strong><br /><br />
-        <img src="https://img.shields.io/badge/pytest%20(101%20tests)-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="pytest" />
+        <img src="https://img.shields.io/badge/pytest%20(123%20tests)-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="pytest" />
         <img src="https://img.shields.io/badge/FastAPI-161B22?style=flat-square&logo=fastapi&logoColor=FFFFFF" alt="FastAPI" />
         <img src="https://img.shields.io/badge/Docker-0D1117?style=flat-square&logo=docker&logoColor=E2211C" alt="Docker" />
         <img src="https://img.shields.io/badge/Ruff-161B22?style=flat-square&logo=ruff&logoColor=FFFFFF" alt="Ruff" />
