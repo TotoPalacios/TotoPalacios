@@ -116,8 +116,8 @@ Stack unificado: DuckDB, Python y pipeline de BI
         <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine">03 · Riesgo de Cosechas Crediticias (Vintage) y Unit Economics</a>
         <br /><br />
         <img src="https://img.shields.io/badge/Credit%20Scoring-E2211C?style=flat-square&logoColor=FFFFFF" alt="Credit Scoring" />
-        <img src="https://img.shields.io/badge/DuckDB%20%2B%20SQL-161B22?style=flat-square&logoColor=FFFFFF" alt="DuckDB" />
-        <img src="https://img.shields.io/badge/pytest-6%20invariants-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="6 tests" />
+        <img src="https://img.shields.io/badge/DuckDB%20%2B%20FastAPI-161B22?style=flat-square&logoColor=FFFFFF" alt="DuckDB and FastAPI" />
+        <img src="https://img.shields.io/badge/pytest-13%20tests-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="13 tests" />
       </th>
       <th align="left" width="50%">
         <a href="https://github.com/TotoPalacios/seller-financial-insights">04 · Análisis Financiero de Sellers (Olist)</a>
@@ -132,15 +132,16 @@ Stack unificado: DuckDB, Python y pipeline de BI
     <tr>
       <td valign="top">
         <strong>Problema:</strong> Conectar registros crudos de cuotas de consumo y scoring de probabilidad de default con unit economics ajustados por supervivencia, saltos abruptos en roll-rates de cobranzas y políticas de underwriting basadas en APR de punto de equilibrio (breakeven).<br /><br />
-        <strong>Arquitectura y Stack:</strong> <code>DuckDB</code> + warehouse <code>SQL</code> en 4 etapas (más de 25M de filas crudas -> <strong>9.59M</strong> snapshots de cliente-MOB en <strong>896,019</strong> préstamos a plazo fijo), scorecard monotónico WoE/IV en <code>scikit-learn</code> (<code>IV &gt;= 0.02</code>, <code>VIF &lt;= 5.0</code>) y simulador de pricing en <code>Streamlit</code> + <code>Plotly</code>.<br /><br />
+        <strong>Arquitectura y Stack:</strong> <code>DuckDB</code> + warehouse <code>SQL</code> en 4 etapas (más de 25M de filas crudas -> <strong>9.59M</strong> snapshots de cliente-MOB en <strong>896,019</strong> préstamos a plazo fijo), scorecard monotónico WoE/IV (<code>IV &gt;= 0.02</code>, <code>VIF &lt;= 5.0</code>) + challenger <code>HistGradientBoosting</code> (Swap-Sets 2x2, PSI/CSI, ICs por bootstrap), staging IFRS 9 por Markov P<sup>T</sup> y stress tests macro, artefacto JSON + API <code>FastAPI</code> <code>/v1/underwrite</code> en <code>Docker</code> (reason codes y haircuts de límite), simulador en <code>Streamlit</code> + <code>Plotly</code> y CI en GitHub Actions.<br /><br />
         <strong>Resultados verificados</strong> <em>(Home Credit, 278,220 solicitudes / 55,644 en holdout)</em>:
         <ul>
           <li>Calibración en holdout: <strong>Brier 0.0707</strong>, pendiente <strong>1.0314</strong>; el default observado escala de forma monotónica del <strong>1.64%</strong> (D1) al <strong>26.16%</strong> (D10).</li>
           <li>La pérdida esperada se multiplica por <strong>&gt;11x</strong> entre deciles, elevando la APR de breakeven del <strong>11.7%</strong> (D1) al <strong>25.7%</strong> (D10) bajo supuestos acotados de 50% de EAD / 85% de LGD.</li>
-          <li>Las matrices de Markov ajustadas por desgaste (attrition) exponen un marcado <strong>punto de quiebre de cobranzas a los 30 días</strong> una vez que las cuentas pasan a <code>DPD 31-60</code>.</li>
+          <li>Las matrices de Markov ajustadas por desgaste (attrition) exponen un marcado <strong>punto de quiebre de cobranzas a los 30 días</strong> al pasar a <code>DPD 31-60</code> y proyectan ECL en estadios IFRS 9 (Stage 1/2/3).</li>
         </ul>
         <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine"><img src="https://img.shields.io/badge/View%20Repository-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="Repo" /></a>
-        <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine/tree/master/sql"><img src="https://img.shields.io/badge/SQL%20Warehouse%20Marts-161B22?style=flat-square&logo=duckdb&logoColor=FFFFFF" alt="SQL Marts" /></a>
+        <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine/blob/master/docs/MODEL_CARD.md"><img src="https://img.shields.io/badge/SR%2011--7%20Model%20Card-161B22?style=flat-square&logoColor=FFFFFF" alt="Model Card" /></a>
+        <a href="https://totopalacios.github.io/credit-vintage-risk-engine/"><img src="https://img.shields.io/badge/Live%20Showcase-0D1117?style=flat-square&logo=githubpages&logoColor=E2211C" alt="Live Showcase" /></a>
       </td>
       <td valign="top">
         <strong>Problema:</strong> Diagnosticar la concentración de ingresos de sellers de e-commerce, la persistencia de su recurrencia y el desfase de liquidación según medio de pago para dimensionar productos de embedded fintech lending (adelanto de cuentas por cobrar y líneas de capital de trabajo).<br /><br />
@@ -224,8 +225,10 @@ Stack unificado: DuckDB, Python y pipeline de BI
         <img src="https://img.shields.io/badge/Excel-000000?style=flat-square&logo=microsoftexcel&logoColor=8B949E" alt="Excel" />
       </td>
       <td width="25%" valign="top">
-        <strong>Testing y Calidad</strong><br /><br />
-        <img src="https://img.shields.io/badge/pytest%20(94%20tests)-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="pytest" />
+        <strong>Testing y Producción</strong><br /><br />
+        <img src="https://img.shields.io/badge/pytest%20(101%20tests)-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="pytest" />
+        <img src="https://img.shields.io/badge/FastAPI-161B22?style=flat-square&logo=fastapi&logoColor=FFFFFF" alt="FastAPI" />
+        <img src="https://img.shields.io/badge/Docker-0D1117?style=flat-square&logo=docker&logoColor=E2211C" alt="Docker" />
         <img src="https://img.shields.io/badge/Ruff-161B22?style=flat-square&logo=ruff&logoColor=FFFFFF" alt="Ruff" />
         <img src="https://img.shields.io/badge/Git%20%2F%20GitHub-000000?style=flat-square&logo=github&logoColor=FFFFFF" alt="Git" />
         <img src="https://img.shields.io/badge/Jupyter-161B22?style=flat-square&logo=jupyter&logoColor=8B949E" alt="Jupyter" />

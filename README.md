@@ -116,8 +116,8 @@ Unified stack: DuckDB, Python &amp; BI pipeline
         <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine">03 · Credit Vintage Risk &amp; Unit Economics</a>
         <br /><br />
         <img src="https://img.shields.io/badge/Credit%20Scoring-E2211C?style=flat-square&logoColor=FFFFFF" alt="Credit Scoring" />
-        <img src="https://img.shields.io/badge/DuckDB%20%2B%20SQL-161B22?style=flat-square&logoColor=FFFFFF" alt="DuckDB" />
-        <img src="https://img.shields.io/badge/pytest-6%20invariants-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="6 tests" />
+        <img src="https://img.shields.io/badge/DuckDB%20%2B%20FastAPI-161B22?style=flat-square&logoColor=FFFFFF" alt="DuckDB and FastAPI" />
+        <img src="https://img.shields.io/badge/pytest-13%20tests-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="13 tests" />
       </th>
       <th align="left" width="50%">
         <a href="https://github.com/TotoPalacios/seller-financial-insights">04 · Seller Financial Insights (Olist)</a>
@@ -132,15 +132,16 @@ Unified stack: DuckDB, Python &amp; BI pipeline
     <tr>
       <td valign="top">
         <strong>Problem:</strong> Connect raw consumer installment logs and default probability scoring to survival-adjusted unit economics, collections roll-rate cliffs, and breakeven APR underwriting policy.<br /><br />
-        <strong>Architecture &amp; Stack:</strong> <code>DuckDB</code> + 4-stage <code>SQL</code> warehouse (25M+ raw rows -> <strong>9.59M</strong> borrower-MOB snapshots across <strong>896,019</strong> closed-end loans), <code>scikit-learn</code> monotonic WoE/IV scorecard (<code>IV &gt;= 0.02</code>, <code>VIF &lt;= 5.0</code>), <code>Streamlit</code> + <code>Plotly</code> pricing simulator.<br /><br />
+        <strong>Architecture &amp; Stack:</strong> <code>DuckDB</code> + 4-stage <code>SQL</code> warehouse (25M+ raw rows -> <strong>9.59M</strong> borrower-MOB snapshots across <strong>896,019</strong> closed-end loans), monotonic WoE/IV scorecard (<code>IV &gt;= 0.02</code>, <code>VIF &lt;= 5.0</code>) + <code>HistGradientBoosting</code> challenger (2x2 Swap-Sets, PSI/CSI, bootstrapped CIs), IFRS 9 Markov P<sup>T</sup> &amp; macro stress tests, JSON artifact + containerized <code>FastAPI</code> <code>/v1/underwrite</code> (adverse-action reason codes &amp; limit haircuts), <code>Streamlit</code> + <code>Plotly</code> simulator, GitHub Actions CI.<br /><br />
         <strong>Verified Outputs</strong> <em>(Home Credit, 278,220 apps / 55,644 holdout)</em>:
         <ul>
           <li>Holdout calibration: <strong>Brier 0.0707</strong>, slope <strong>1.0314</strong>; realized default scales monotonically from <strong>1.64%</strong> (D1) to <strong>26.16%</strong> (D10).</li>
           <li>Expected loss jumps <strong>&gt;11x</strong> across deciles, lifting breakeven APR from <strong>11.7%</strong> (D1) to <strong>25.7%</strong> (D10) under bounded 50% EAD / 85% LGD.</li>
-          <li>Attrition-aware Markov matrices expose a sharp <strong>30-day collections cliff</strong> once accounts roll into <code>DPD 31-60</code>.</li>
+          <li>Attrition-aware Markov matrices expose a sharp <strong>30-day collections cliff</strong> once accounts roll into <code>DPD 31-60</code> and drive IFRS 9 Stage 1/2/3 ECL projections.</li>
         </ul>
         <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine"><img src="https://img.shields.io/badge/View%20Repository-E2211C?style=flat-square&logo=github&logoColor=FFFFFF" alt="Repo" /></a>
-        <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine/tree/master/sql"><img src="https://img.shields.io/badge/SQL%20Warehouse%20Marts-161B22?style=flat-square&logo=duckdb&logoColor=FFFFFF" alt="SQL Marts" /></a>
+        <a href="https://github.com/TotoPalacios/credit-vintage-risk-engine/blob/master/docs/MODEL_CARD.md"><img src="https://img.shields.io/badge/SR%2011--7%20Model%20Card-161B22?style=flat-square&logoColor=FFFFFF" alt="Model Card" /></a>
+        <a href="https://totopalacios.github.io/credit-vintage-risk-engine/"><img src="https://img.shields.io/badge/Live%20Showcase-0D1117?style=flat-square&logo=githubpages&logoColor=E2211C" alt="Live Showcase" /></a>
       </td>
       <td valign="top">
         <strong>Problem:</strong> Diagnose e-commerce seller revenue concentration, recurrence durability, and payment-method settlement lag to size embedded fintech lending (receivables anticipation &amp; working capital lines).<br /><br />
@@ -224,8 +225,10 @@ Unified stack: DuckDB, Python &amp; BI pipeline
         <img src="https://img.shields.io/badge/Excel-000000?style=flat-square&logo=microsoftexcel&logoColor=8B949E" alt="Excel" />
       </td>
       <td width="25%" valign="top">
-        <strong>Testing &amp; Quality</strong><br /><br />
-        <img src="https://img.shields.io/badge/pytest%20(94%20tests)-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="pytest" />
+        <strong>Testing &amp; Production</strong><br /><br />
+        <img src="https://img.shields.io/badge/pytest%20(101%20tests)-0D1117?style=flat-square&logo=pytest&logoColor=E2211C" alt="pytest" />
+        <img src="https://img.shields.io/badge/FastAPI-161B22?style=flat-square&logo=fastapi&logoColor=FFFFFF" alt="FastAPI" />
+        <img src="https://img.shields.io/badge/Docker-0D1117?style=flat-square&logo=docker&logoColor=E2211C" alt="Docker" />
         <img src="https://img.shields.io/badge/Ruff-161B22?style=flat-square&logo=ruff&logoColor=FFFFFF" alt="Ruff" />
         <img src="https://img.shields.io/badge/Git%20%2F%20GitHub-000000?style=flat-square&logo=github&logoColor=FFFFFF" alt="Git" />
         <img src="https://img.shields.io/badge/Jupyter-161B22?style=flat-square&logo=jupyter&logoColor=8B949E" alt="Jupyter" />
